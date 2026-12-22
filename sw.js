@@ -32,7 +32,7 @@ function withTimeout(promise, ms) {
 }
 
 async function refreshShell() {
-  try {
+  try 
     const r = await fetch(SHELL, { cache: 'no-store' });
     if (r && r.ok) { const c = await caches.open(CACHE); await c.put(SHELL, r.clone()); }
   } catch (e) {}
@@ -42,7 +42,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
-
+  if (url.pathname.indexOf('/archive') === 0) return;
   if (e.request.mode === 'navigate') {
     e.respondWith((async () => {
       const c = await caches.open(CACHE);
