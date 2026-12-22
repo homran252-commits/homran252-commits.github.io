@@ -32,7 +32,7 @@ function withTimeout(promise, ms) {
 }
 
 async function refreshShell() {
-  try 
+  try {
     const r = await fetch(SHELL, { cache: 'no-store' });
     if (r && r.ok) { const c = await caches.open(CACHE); await c.put(SHELL, r.clone()); }
   } catch (e) {}
