@@ -407,6 +407,7 @@ function ico(name, cls){
 /* ---------- navigation ---------- */
 const SECTIONS = [
   {id:'edu', label:'القسم التعليمي والأكاديمي', icon:'book', items:[
+    {id:'papers-edu', label:'الأوراق والنماذج الرسمية', page:'papers'},
     {id:'curricula',  label:'المناهج الدراسية', coll:'curricula'},
     {id:'stages',     label:'المراحل التعليمية', coll:'stages'},
     {id:'classes',    label:'الصفوف الدراسية', page:'classes'},
@@ -423,6 +424,7 @@ const SECTIONS = [
     {id:'quran',      label:'حلقات التحفيظ ومتابعة الطلاب', page:'quran'}
   ]},
   {id:'students', label:'إدارة الطلاب', icon:'users', items:[
+    {id:'papers-students', label:'الأوراق والنماذج الرسمية', page:'papers'},
     {id:'students',   label:'تسجيل الطلاب وملفاتهم', page:'students'},
     {id:'parents',    label:'بيانات أولياء الأمور', coll:'parents'},
     {id:'groups',     label:'بيانات الفصل والمجموعة', coll:'groups'},
@@ -434,6 +436,7 @@ const SECTIONS = [
     {id:'honors',     label:'الشهادات والتكريم', coll:'honors'}
   ]},
   {id:'staff', label:'إدارة المعلمين والموظفين', icon:'teacher', items:[
+    {id:'papers-staff', label:'الأوراق والنماذج الرسمية', page:'papers'},
     {id:'staff',      label:'ملفات المعلمين والموظفين', page:'staff'},
     {id:'specs',      label:'التخصصات والمؤهلات', coll:'specs'},
     {id:'lessonload', label:'توزيع الحصص', coll:'lessonload'},
@@ -445,6 +448,7 @@ const SECTIONS = [
     {id:'internalcomm',label:'التواصل الداخلي', coll:'internalcomm'}
   ]},
   {id:'sched', label:'الجداول والمواعيد', icon:'calendar', items:[
+    {id:'papers-sched', label:'الأوراق والنماذج الرسمية', page:'papers'},
     {id:'timetable2', label:'الجدول الدراسي', page:'timetable'},
     {id:'classschedule', label:'جدول الحصص', coll:'classschedule'},
     {id:'examschedule', label:'جدول الامتحانات', page:'exams'},
@@ -454,6 +458,7 @@ const SECTIONS = [
     {id:'alerts',     label:'التنبيهات بالمواعيد', coll:'alerts'}
   ]},
   {id:'exams', label:'الامتحانات والتقييم', icon:'clipboard', items:[
+    {id:'papers-exams', label:'الأوراق والنماذج الرسمية', page:'papers'},
     {id:'createexam', label:'إنشاء الاختبارات', coll:'createexam'},
     {id:'interactive',label:'الاختبارات التفاعلية', page:'quizrun'},
     {id:'ecorrect',   label:'التصحيح الإلكتروني', coll:'ecorrect'},
@@ -466,6 +471,7 @@ const SECTIONS = [
     {id:'control',    label:'نماذج الكنترول والطباعة', page:'exams', sub:'أرقام الجلوس، الأرقام السرية، استمارة 5 (ج)، النتائج'}
   ]},
   {id:'finance', label:'الإدارة المالية', icon:'money', items:[
+    {id:'papers-finance', label:'الأوراق والنماذج الرسمية', page:'papers'},
     {id:'fees',       label:'المصروفات الدراسية', coll:'fees'},
     {id:'subscriptions',label:'رسوم الاشتراكات', coll:'subscriptions'},
     {id:'payments',   label:'تسجيل المدفوعات', coll:'payments'},
@@ -476,6 +482,7 @@ const SECTIONS = [
     {id:'finreports', label:'التقارير المالية', page:'finance'}
   ]},
   {id:'news', label:'الأخبار والإعلانات', icon:'mail', items:[
+    {id:'papers-news', label:'الأوراق والنماذج الرسمية', page:'papers'},
     {id:'news',       label:'أخبار المؤسسة', coll:'news'},
     {id:'announcements',label:'الإعلانات العامة', coll:'announcements'},
     {id:'studentann', label:'إعلانات الطلاب', coll:'studentann'},
@@ -486,6 +493,7 @@ const SECTIONS = [
     {id:'gallery',    label:'معرض الصور والفيديوهات', coll:'gallery'}
   ]},
   {id:'comm', label:'التواصل وخدمة المستفيدين', icon:'chat', items:[
+    {id:'papers-comm', label:'الأوراق والنماذج الرسمية', page:'papers'},
     {id:'adminmsg',   label:'رسائل الإدارة', coll:'adminmsg'},
     {id:'teachercomm',label:'التواصل مع المعلمين', coll:'teachercomm'},
     {id:'parentcomm', label:'التواصل مع أولياء الأمور', coll:'parentcomm'},
@@ -496,6 +504,7 @@ const SECTIONS = [
     {id:'letters',    label:'المراسلات الواردة والصادرة', page:'letters'}
   ]},
   {id:'library', label:'المكتبة والموارد الرقمية', icon:'book', items:[
+    {id:'papers-library', label:'الأوراق والنماذج الرسمية', page:'papers'},
     {id:'library',    label:'الكتب وإعارة المكتبة', page:'library'},
     {id:'pdfs',       label:'ملفات PDF', coll:'pdfs'},
     {id:'docs',       label:'ملفات Word', coll:'docs'},
@@ -507,6 +516,7 @@ const SECTIONS = [
     {id:'sharefiles', label:'تحميل ومشاركة الملفات', coll:'sharefiles'}
   ]},
   {id:'sys', label:'إدارة النظام', icon:'settings', items:[
+    {id:'papers-sys', label:'الأوراق والنماذج الرسمية', page:'papers'},
     {id:'home',       label:'لوحة تحكم المدير', page:'home'},
     {id:'users',      label:'إدارة المستخدمين وكلمات السر', page:'accounts'},
     {id:'perms',      label:'صلاحيات الدخول والأدوار', page:'perms'},
@@ -660,7 +670,7 @@ function go(id, opts){
 const PAGE_RENDERERS = {home:renderHome, students:()=>renderCollection('students'), classes:()=>renderCollection('classes'),
   staff:()=>renderCollection('staff'), attendance:renderAttendance, exams:renderExams, timetable:renderTimetable,
   quran:renderQuran, library:renderLibrary, finance:renderFinance, letters:()=>renderCollection('letters'),
-  archive:()=>renderCollection('archive'), reports:renderReports, settings:renderSettings, perms:renderPerms, accounts:renderAccounts, quizrun:renderQuizRun, certpage:renderCertPage, analysispage:renderAnalysisPage};
+  archive:()=>renderCollection('archive'), reports:renderReports, settings:renderSettings, perms:renderPerms, accounts:renderAccounts, quizrun:renderQuizRun, certpage:renderCertPage, analysispage:renderAnalysisPage, papers:renderPapers};
 
 /* ---------- dashboard ---------- */
 function pctOf(a,b){ return b? Math.max(0,Math.min(100,Math.round(a/b*100))) : 0; }
@@ -1703,7 +1713,7 @@ function renderSettings(){
       <h2>بيانات المعهد</h2>
       <p class="hint">تظهر هذه البيانات في رأس كل كشف أو نموذج مطبوع.</p>
       <div class="fields">
-        <label class="fld full"><span>اسم المعهد</span><input type="text" id="s_instName" value="${esc(s.instName)}" placeholder="معهد ... الأزهري"></label>
+        <label class="fld full"><span>اسم المعهد</span><input type="text" id="s_instName" list="instList" value="${esc(s.instName)}" placeholder="معهد ... الأزهري"><datalist id="instList"><option value="معهد فتيات الشيخ شبل الاعدادي الثانوي"></option><option value="معهد الشيخ شبل الابتدائي"></option></datalist></label>
         <label class="fld"><span>المنطقة الأزهرية</span><input type="text" id="s_region" value="${esc(s.region)}" placeholder="منطقة ... الأزهرية"></label>
         <label class="fld"><span>الإدارة التعليمية</span><input type="text" id="s_idara" value="${esc(s.idara)}" placeholder="إدارة ... الأزهرية"></label>
         <label class="fld"><span>المرحلة</span><select id="s_stage">${['ابتدائي','إعدادي','ثانوي','ابتدائي وإعدادي','إعدادي وثانوي','جميع المراحل'].map(x=>`<option ${s.stage===x?'selected':''}>${x}</option>`).join('')}</select></label>
@@ -2903,6 +2913,1118 @@ window.addEventListener('popstate', function(){
   const id=ITEM_INDEX[h]?h:'home';
   go(id,{replace:true});
 });
+
+/* ============================================================
+   مكتبة الأوراق والنماذج الرسمية — ورقة لكل قسم من أقسام المعهد
+   كل ورقة: حقول تعبئة + معاينة A4 حقيقية + طباعة برأس المعهد
+   ============================================================ */
+const PAPERS = {edu:[],students:[],staff:[],sched:[],exams:[],finance:[],news:[],comm:[],library:[],sys:[]};
+const PAPER_SECTION_INFO = {
+  edu:'القسم التعليمي والأكاديمي', students:'إدارة الطلاب', staff:'إدارة المعلمين والموظفين',
+  sched:'الجداول والمواعيد', exams:'الامتحانات والتقييم والكنترول', finance:'الإدارة المالية',
+  news:'الأخبار والإعلانات والأنشطة', comm:'التواصل والمراسلات', library:'المكتبة والموارد الرقمية',
+  sys:'إدارة النظام والتقارير'
+};
+const INSTITUTES = ['معهد فتيات الشيخ شبل الاعدادي الثانوي','معهد الشيخ شبل الابتدائي'];
+const AZHAR_SRC = {
+  transport:'https://www.elnabaa.net/1147284/%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA-%D9%87%D8%A7%D9%85%D8%A9-%D9%84%D8%B4%D9%8A%D9%88%D8%AE-%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D9%87%D8%AF-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7-%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%82%D9%84',
+  guide:'https://www.youm7.com/story/2026/12/6/%D8%AF%D9%84%D9%8A%D9%84-%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%82%D9%84-%D8%A8%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D9%87%D8%AF-%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9-%D9%8A%D8%B6%D8%B9-%D8%A5%D8%B7%D8%A7%D8%B1%D8%A7-%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85/7643489',
+  prep:'https://waq3.net/2026/11/29/%d8%aa%d8%ad%d9%85%d9%8a%d9%84-%d8%a7%d8%b3%d8%aa%d9%85%d8%a7%d8%b1%d8%a9-pdf-%d8%a5%d9%81%d8%a7%d8%af%d8%a9-%d8%a8%d8%a7%d9%84%d8%b9%d8%a7%d9%85%d9%84%d9%8a%d9%86-%d8%a8%d8%a7%d9%84%d9%85%d8%b9%d9%87/',
+  curricula:'https://www.azhar.eg/education/curriculums',
+  students_gate:'https://azhar.gov.eg/StudentsGate/login.aspx',
+  parent_summon:'https://tawthiqi.com/electronic-forms/sc-parent-summon',
+  voucher:'https://eddocu.com/ar/templates/invoice/sanad-qabd-wa-sarf-naqdi',
+  loan:'https://edu-forms.com/school-reports/learning-resources-lab/library-materials-loan-record',
+  custody:'https://edu-forms.com/school-reports/administrative-assistant/school-custody-record',
+  curriculum_form:'https://tasdeed.app/templates/curriculum-distribution',
+  staff_file:'https://forums.exam-eg.com/threads/23392/',
+  attendance_sheet:'https://edarahr.com/%D9%86%D9%85%D9%88%D8%B0%D8%AC-%D9%83%D8%B4%D9%81-%D8%AD%D8%B6%D9%88%D8%B1-%D9%88%D8%A7%D9%86%D8%B5%D8%B1%D8%A7%D9%81-%D8%B4%D9%87%D8%B1%D9%8A/',
+  incoming:'https://ozoon.me/p/OZ-0036'
+};
+function addPaper(sec, p){ p.sec=sec; if(!p.id) p.id='pp_'+sec+'_'+(PAPERS[sec].length+1); PAPERS[sec].push(p); return p; }
+function allPapers(){ return Object.keys(PAPERS).reduce((a,k)=>a.concat(PAPERS[k]),[]); }
+function paperById(id){ return allPapers().find(p=>p.id===id); }
+
+/* ---------- أدوات بناء جسم الورقة ---------- */
+function pForm(rows){
+  return `<table>${rows.map(r=>`<tr><th style="width:32%">${esc(r[0])}</th><td>${(r[1]===''||r[1]===undefined||r[1]===null)?'&nbsp;':esc(r[1])}</td></tr>`).join('')}</table>`;
+}
+function pGrid(headers, rows, widths){
+  return `<table style="table-layout:fixed">${widths?`<colgroup>${widths.map(w=>`<col style="width:${w}">`).join('')}</colgroup>`:''}
+    <thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${(c===''||c===undefined||c===null)?'&nbsp;':esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function pBlank(headers, n, widths){
+  const rows=[]; for(let i=0;i<n;i++) rows.push([String(i+1)].concat(headers.slice(1).map(()=>'')));
+  return pGrid(headers, rows, widths);
+}
+function pText(t){ return `<p style="font-size:12pt;line-height:2.05;margin:6px 0">${t}</p>`; }
+function pNote(t){ return `<p style="font-size:10.5pt;color:#333;margin:6px 0"><b>ملاحظة:</b> ${t}</p>`; }
+function pBox(inner){ return `<div style="border:1px solid #333;padding:8px 10px;min-height:64px;margin:6px 0">${inner||'&nbsp;'}</div>`; }
+function pDots(n){ return dots(n); }
+function pYear(){ return db.settings.year||'2026/2027'; }
+function pInst(){ return db.settings.instName||''; }
+function studentRowsOf(grade, cls){
+  let list=db.students.filter(s=>s.status!=='محول');
+  if(grade) list=list.filter(s=>s.grade===grade);
+  if(cls) list=list.filter(s=>s.class===cls);
+  list=list.slice().sort((a,b)=>(Number(a.seat)||9999)-(Number(b.seat)||9999));
+  return list;
+}
+function pStudentTable(grade, cls, extraCols){
+  const extra=extraCols||['التوقيع'];
+  const list=studentRowsOf(grade,cls);
+  const headers=['م','رقم الجلوس','الاسم'].concat(extra);
+  const rows=list.map((s,i)=>[String(i+1), s.seat||'', s.name||''].concat(extra.map(()=>'')));
+  if(!rows.length){ for(let i=1;i<=12;i++) rows.push([String(i),'',''].concat(extra.map(()=>''))); }
+  const w=['6%','12%','42%'].concat(extra.map(()=>Math.round(40/extra.length)+'%'));
+  return pGrid(headers, rows, w);
+}
+function pClassPickerOpts(){ return (db.classes||[]).map(c=>c.name).filter(Boolean); }
+function pSubjectOpts(){ return subjectsPreset().concat((db.subjects||[]).map(s=>s.name)).filter((v,i,a)=>v&&a.indexOf(v)===i); }
+
+/* ---------- حقول التعبئة ---------- */
+function pFieldHTML(f, val){
+  const v = (val===undefined||val===null) ? (typeof f.def==='function'?f.def():(f.def!==undefined?f.def:'')) : val;
+  let inp='';
+  if(f.t==='student'){
+    const opts=db.students.slice().sort(sortByName).map(s=>`<option value="${esc(s.id)}" ${v===s.id?'selected':''}>${esc(s.name)}${s.seat?' — جلوس '+esc(String(s.seat)):''}</option>`).join('');
+    inp=`<select name="${f.k}" onchange="paperStudentPick(this.value)"><option value="">— اختر طالبًا —</option>${opts}</select>`;
+  } else if(f.t==='staff'){
+    const opts=(db.staff||[]).slice().sort(sortByName).map(s=>`<option value="${esc(s.name)}" ${String(v)===String(s.name)?'selected':''}>${esc(s.name)}${s.job?' — '+esc(s.job):''}</option>`).join('');
+    inp=`<select name="${f.k}"><option value="">— اختر —</option>${opts}</select>`;
+  } else if(f.t==='select'){
+    const opts=(typeof f.opts==='function'?f.opts():f.opts)||[];
+    inp=`<select name="${f.k}"><option value="">— اختر —</option>${opts.map(o=>`<option value="${esc(o)}" ${String(v)===String(o)?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  } else if(f.t==='textarea'){
+    inp=`<textarea name="${f.k}" placeholder="${esc(f.ph||'')}" style="min-height:${f.h||64}px">${esc(v)}</textarea>`;
+  } else if(f.t==='checkbox'){
+    inp=`<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="${f.k}" ${v?'checked':''} style="width:auto"> ${esc(f.hint||'')}</label>`;
+  } else {
+    inp=`<input type="${f.t||'text'}" name="${f.k}" value="${esc(v)}" placeholder="${esc(f.ph||'')}" ${f.t==='number'?'step="any"':''}>`;
+  }
+  return `<label class="fld ${f.full?'full':''}"><span>${esc(f.l)}</span>${inp}</label>`;
+}
+function paperStudentPick(sid){
+  const s=byId(db.students,sid); if(!s) return;
+  const map={name:s.name,seat:s.seat,grade:s.grade,cls:s.class,class:s.class,guardian:s.guardian,phone:s.phone,nid:s.nid,code:s.code,birth:s.birth,gender:s.gender,nationality:s.nationality,madhab:s.madhab,vision:s.vision,newOrRepeat:s.newOrRepeat,stage:s.stage,status:s.status,instCode:s.instCode};
+  Object.keys(map).forEach(k=>{
+    const el=$('#paperFields [name="'+k+'"]');
+    if(el && map[k]!==undefined && map[k]!==null) el.value=map[k];
+  });
+  paperSync();
+}
+
+/* ---------- معاينة + طباعة ---------- */
+function paperHTML(def, v){
+  const s=db.settings;
+  const signList = def.signs===false? [] : (def.signs||['رئيس الكنترول','شيخ المعهد']);
+  const signHTML = signList.length? `<div class="sign">${signList.map(t=>`<div>${esc(t)}<br><br>................................</div>`).join('')}</div>`:'';
+  return `<div class="print-sheet paper-sheet">
+    ${printHeader()}
+    <h1 class="p-title">${esc(def.name||'')}</h1>
+    ${def.sub?`<div class="p-sub">${esc(def.sub)}</div>`:''}
+    <div class="p-body">${def.build(v||{})}</div>
+    ${signHTML}
+    <div class="p-foot"><span>${esc(def.footNote||'')}</span><span>طُبع في: ${new Date().toLocaleDateString('ar-EG')}</span></div>
+  </div>`;
+}
+function printPaperById(id){
+  const def=paperById(id); if(!def) return;
+  const v=(state.paperVals||{})[id]||{};
+  setPageSize(!!def.landscape);
+  $('#printRoot').innerHTML=paperHTML(def,v);
+  window.print();
+}
+function paperSync(){
+  const def=paperById(state.paper); if(!def) return;
+  const v=readFields($('#paperFields'), def.fields);
+  state.paperVals=state.paperVals||{}; state.paperVals[def.id]=v;
+  const wrap=$('#paperSheetWrap'); if(wrap) wrap.innerHTML=paperHTML(def,v);
+}
+function clearPaper(id){
+  if(state.paperVals) delete state.paperVals[id];
+  renderPapers($('#view'));
+}
+
+/* ---------- صفحات الأوراق ---------- */
+function renderPapers(v){
+  const sec=state.section||'edu';
+  const list=PAPERS[sec]||[];
+  const cur=state.paper? list.find(p=>p.id===state.paper) : null;
+  if(cur) return renderPaperEditor(v,cur);
+  state.printFn=null;
+  const official=list.filter(p=>p.official).length;
+  v.innerHTML=`
+    <div class="hero2" style="margin-bottom:14px">
+      <div style="flex:1;min-width:220px">
+        <h2>الأوراق والنماذج الرسمية</h2>
+        <p>${esc(PAPER_SECTION_INFO[sec]||'')} — ${list.length} ورقة، تُفتح للتعبئة وتُطبع A4 برأس المعهد.</p>
+      </div>
+      <div class="acts"><span class="chip" style="background:rgba(255,255,255,.16);color:#fff">${official} نموذج رسمي · ${list.length-official} مبني على النماذج المتعارف عليها</span></div>
+    </div>
+    <div class="paper-grid">
+      ${list.map(p=>`<div class="paper-card" onclick="openPaper('${p.id}')">
+        <div class="pc-top"><span class="pc-ic">${ico('file')}</span>
+          <span class="badge ${p.official?'':'warn'}">${p.official?'نموذج رسمي':'مبني'}</span></div>
+        <div class="pc-name">${esc(p.name)}</div>
+        <div class="pc-hint">${esc(p.hint||'')}</div>
+        <div class="pc-go">فتح للتعبئة والطباعة ←</div>
+      </div>`).join('')}
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h2 style="font-size:15px">عن المصادر</h2>
+      <p class="hint" style="margin:0">«نموذج رسمي» = مبني على استمارة منشورة من قطاع المعاهد الأزهرية أو الإدارة التعليمية. «مبني» = ملهوش أصل منشور، فاتبنى على شكل النماذج الرسمية المتعارف عليها. كل ورقة جواها سطر المصدر بالرابط.</p>
+    </div>`;
+}
+function openPaper(id){
+  state.paper=id;
+  go('papers-'+(paperById(id).sec||state.section));
+  renderPapers($('#view'));
+}
+function closePaper(){ state.paper=null; renderPapers($('#view')); }
+function renderPaperEditor(v,def){
+  state.printFn=()=>printPaperById(def.id);
+  const cached=((state.paperVals||{})[def.id])||{};
+  v.innerHTML=`
+    <div class="toolbar">
+      <button class="btn ghost" onclick="closePaper()">→ كل أوراق القسم</button>
+      <button class="btn" onclick="printPaperById('${def.id}')">🖨 طباعة / PDF</button>
+      <button class="btn ghost" onclick="clearPaper('${def.id}')">تفريغ الحقول</button>
+      <div class="spacer"></div>
+      <span class="badge ${def.official?'':'warn'}">${def.official?'نموذج رسمي':'مبني على النماذج المتعارف عليها'}</span>
+    </div>
+    <div class="paper-layout">
+      <div class="card" style="margin:0">
+        <h2 style="font-size:15px;margin-bottom:2px">${esc(def.name)}</h2>
+        <p class="hint" style="margin:0 0 10px">${esc(def.hint||'')}</p>
+        <div class="fields" id="paperFields">${def.fields.map(f=>pFieldHTML(f,cached[f.k])).join('')}</div>
+        <p class="hint" style="margin:12px 0 0;font-size:11.5px">المصدر: ${def.srcUrl?`<a href="${def.srcUrl}" target="_blank" rel="noopener">${esc(def.src||'الرابط')}</a>`:esc(def.src||'مبني على النماذج المتعارف عليها')}</p>
+      </div>
+      <div>
+        <div class="sheet-wrap ${def.landscape?'land':''}" id="paperSheetWrap">${paperHTML(def,cached)}</div>
+        <p class="hint" style="text-align:center;margin:8px 0 0">المعاينة دي هي نفس الورقة اللي هتطلع من الطابعة — A4 ${def.landscape?'أفقي':'رأسي'}.</p>
+      </div>
+    </div>`;
+  const box=$('#paperFields');
+  box.addEventListener('input', paperSync);
+  box.addEventListener('change', paperSync);
+  window.scrollTo(0,0);
+}
+
+/* ---------- CSS ---------- */
+(function(){
+  const st=document.createElement('style');
+  st.textContent=`
+  .paper-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .paper-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:.15s}
+  .paper-card:hover{border-color:var(--gold);transform:translateY(-1px)}
+  .pc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pc-ic{width:32px;height:32px;border-radius:10px;background:var(--green-soft);color:var(--green);display:grid;place-items:center}
+  .pc-ic svg{width:17px;height:17px}
+  .pc-name{font-weight:700;font-size:14px;line-height:1.45}
+  .pc-hint{font-size:12px;color:var(--muted);flex:1;line-height:1.5}
+  .pc-go{font-size:12px;color:var(--gold);font-weight:700}
+  .paper-layout{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:14px;align-items:start}
+  .paper-layout>*{min-width:0}
+  #paperFields,#paperFields .fld{min-width:0}
+  #paperFields select,#paperFields input,#paperFields textarea{min-width:0;max-width:100%}
+  .sheet-wrap{min-width:0}
+  .sheet-wrap .print-sheet{width:100%}
+  @media(max-width:1000px){.paper-layout{grid-template-columns:1fr}}
+  .sheet-wrap{background:#e6eaf0;border-radius:12px;padding:12px;overflow:auto;max-height:80vh}
+  .sheet-wrap .print-sheet{background:#fff;padding:10mm;max-width:760px;margin:0 auto;box-shadow:0 6px 22px rgba(15,39,68,.14);min-height:1000px}
+  .sheet-wrap.land .print-sheet{max-width:1080px;min-height:700px}
+  .sheet-wrap .print-sheet table{font-size:9.5pt}
+  .sheet-wrap .print-sheet h1.p-title{font-size:13pt}
+  @media(max-width:600px){.sheet-wrap{padding:6px}.sheet-wrap .print-sheet{padding:6mm;min-height:auto}}
+  .print-sheet.paper-sheet{font-size:11pt}
+  .print-sheet.paper-sheet table{font-size:9.5pt}
+  .print-sheet.paper-sheet table th,.print-sheet.paper-sheet table td{padding:2px 4px;line-height:1.35}
+  .print-sheet.paper-sheet table{font-size:9pt;margin-top:3px}
+  .print-sheet.paper-sheet ol,.print-sheet.paper-sheet ul{line-height:1.6;margin:3px 0}
+  .print-sheet.paper-sheet h1.p-title{font-size:14pt;margin:2px 0 3px}
+  .print-sheet.paper-sheet .p-head{padding-bottom:4px;margin-bottom:6px}
+  .print-sheet.paper-sheet p{margin:4px 0}
+  .print-sheet.paper-sheet .sign{margin-top:16px}
+  .print-sheet.paper-sheet .p-foot{margin-top:8px}
+  `;
+  document.head.appendChild(st);
+})();
+
+/* ============ ١) القسم التعليمي والأكاديمي ============ */
+addPaper('edu', {id:'edu_plan', name:'خطة توزيع المنهج على الشهور', official:true,
+  hint:'الخطة السنوية للمادة: المقرر شهرًا بشهر مع عدد الحصص.',
+  src:'توزيع المناهج الأزهرية (بوابة الأزهر) + نموذج خطة توزيع المقررات', srcUrl:AZHAR_SRC.curricula,
+  fields:[{k:'subject',l:'المادة',t:'select',opts:pSubjectOpts},{k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},
+    {k:'cls',l:'الفصل',t:'text'},{k:'teacher',l:'المعلم',t:'staff'},{k:'term',l:'الفصل الدراسي',t:'select',opts:['الأول','الثاني']},
+    {k:'book',l:'الكتاب المقرر',t:'text',full:1}],
+  build:v=>{
+    const months=['سبتمبر','أكتوبر','نوفمبر','ديسمبر','يناير','فبراير','مارس','أبريل','مايو'];
+    return pForm([['المادة',v.subject],['الصف / الفصل',[v.grade,v.cls].filter(Boolean).join(' — ')],['المعلم',v.teacher],['الفصل الدراسي',v.term],['الكتاب المقرر',v.book]])
+      + `<p style="font-size:11pt;margin:8px 0 2px">توزيع المقرر على شهور العام الدراسي ${pYear()}:</p>`
+      + pGrid(['الشهر','المقرر (الدروس / الوحدات)','عدد الحصص','ملاحظات'],
+        months.map(m=>[m,'','','']), ['12%','55%','13%','20%'])
+      + pNote('يُراجع التوزيع شهريًا مع موجه المادة، وأي تعديل يُثبت في خانة الملاحظات.');
+  }});
+
+addPaper('edu', {id:'edu_prep', name:'نموذج تحضير درس (دفتر التحضير)', official:false,
+  hint:'أهداف الدرس والوسائل والأنشطة والواجب — ورقة واحدة لكل حصة.',
+  src:'مبني على نموذج تحضير الدرس المتعارف عليه في المعاهد الأزهرية', srcUrl:'',
+  fields:[{k:'subject',l:'المادة',t:'select',opts:pSubjectOpts},{k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},
+    {k:'cls',l:'الفصل',t:'text'},{k:'teacher',l:'المعلم',t:'staff'},{k:'date',l:'التاريخ',t:'date',def:()=>todayISO()},
+    {k:'unit',l:'الوحدة',t:'text'},{k:'lesson',l:'عنوان الدرس',t:'text',full:1},
+    {k:'objectives',l:'أهداف الدرس (سطر لكل هدف)',t:'textarea',full:1,h:70},
+    {k:'aids',l:'الوسائل التعليمية',t:'text'},{k:'methods',l:'طرق التدريس',t:'text'},
+    {k:'activities',l:'الأنشطة والتدريبات',t:'textarea',full:1,h:60},
+    {k:'homework',l:'الواجب المنزلي',t:'text',full:1}],
+  build:v=>{
+    const objs=(v.objectives||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    return pForm([['المادة',v.subject],['الصف / الفصل',[v.grade,v.cls].filter(Boolean).join(' — ')],['المعلم',v.teacher],['التاريخ',fmtDate(v.date)],['الوحدة',v.unit],['الدرس',v.lesson]])
+      + `<p style="font-size:11.5pt;margin:8px 0 2px"><b>أهداف الدرس:</b></p>`
+      + `<ol style="font-size:11pt;line-height:1.9">${(objs.length?objs:['','','']).map(o=>`<li>${esc(o)||'&nbsp;'}</li>`).join('')}</ol>`
+      + pForm([['الوسائل التعليمية',v.aids],['طرق التدريس',v.methods]])
+      + `<p style="font-size:11.5pt;margin:6px 0 2px"><b>الأنشطة والتدريبات:</b></p>${pBox(esc(v.activities||''))}`
+      + pForm([['الواجب المنزلي',v.homework]])
+      + pNote('يُوقّع وكيل المعهد أو الموجه على التحضير أسبوعيًا.');
+  }, signs:['المعلم','موجه المادة','وكيل المعهد']});
+
+addPaper('edu', {id:'edu_visit', name:'تقرير زيارة صفية / درس نموذجي', official:false,
+  hint:'تقييم حصة بحضور الموجه: التقدير والملاحظات والتوصيات.',
+  src:'مبني على نماذج الزيارة الصفية المتعارف عليها', srcUrl:'',
+  fields:[{k:'teacher',l:'المعلم الزائر له',t:'staff'},{k:'subject',l:'المادة',t:'select',opts:pSubjectOpts},
+    {k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'cls',l:'الفصل',t:'text'},
+    {k:'date',l:'تاريخ الزيارة',t:'date',def:()=>todayISO()},{k:'visitor',l:'الموجه / الزائر',t:'text'},
+    {k:'lesson',l:'موضوع الحصة',t:'text',full:1},
+    {k:'strengths',l:'نقاط القوة',t:'textarea',full:1,h:60},
+    {k:'weak',l:'نقاط تحتاج تحسينًا',t:'textarea',full:1,h:60},
+    {k:'reco',l:'التوصيات',t:'textarea',full:1,h:60},
+    {k:'grade_eval',l:'التقدير العام',t:'select',opts:['ممتاز','جيد جدًا','جيد','مقبول']}],
+  build:v=>pForm([['المعلم',v.teacher],['المادة',v.subject],['الصف / الفصل',[v.grade,v.cls].filter(Boolean).join(' — ')],
+      ['تاريخ الزيارة',fmtDate(v.date)],['الموجه / الزائر',v.visitor],['موضوع الحصة',v.lesson],['التقدير العام',v.grade_eval]])
+    + pGrid(['البند','ممتاز','جيد جدًا','جيد','ملاحظات'],[
+        ['تحضير الدرس','','','',''],['إدارة الفصل','','','',''],['استخدام الوسائل','','','',''],
+        ['مشاركة الطلاب','','','',''],['الالتزام بالمنهج','','','','']],['32%','10%','10%','10%','38%'])
+    + `<p style="font-size:11.5pt;margin:8px 0 2px"><b>نقاط القوة:</b></p>${pBox(esc(v.strengths||''))}`
+    + `<p style="font-size:11.5pt;margin:6px 0 2px"><b>نقاط تحتاج تحسينًا:</b></p>${pBox(esc(v.weak||''))}`
+    + `<p style="font-size:11.5pt;margin:6px 0 2px"><b>التوصيات:</b></p>${pBox(esc(v.reco||''))}`,
+  signs:['الموجه / الزائر','المعلم','شيخ المعهد']});
+
+addPaper('edu', {id:'edu_marks', name:'كشف درجات أعمال السنة والشفوي', official:false,
+  hint:'أسماء الطلاب تُسحب تلقائيًا من بيانات الصف، والدرجات تُكتب بخط اليد أو تُطبع فارغة.',
+  src:'مبني على كشوف أعمال السنة والشفوي المتعارف عليها', srcUrl:'',
+  fields:[{k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'cls',l:'الفصل',t:'select',opts:pClassPickerOpts},
+    {k:'subject',l:'المادة',t:'select',opts:pSubjectOpts},{k:'term',l:'الفصل الدراسي',t:'select',opts:['الأول','الثاني']},
+    {k:'oral',l:'الدرجة العظمى للشفوي',t:'number',def:10},{k:'work',l:'الدرجة العظمى لأعمال السنة',t:'number',def:10}],
+  build:v=>{
+    const list=studentRowsOf(v.grade,v.cls);
+    const rows=(list.length?list:[1,2,3,4,5,6,7,8]).map((s,i)=>[String(i+1), (s.seat||''), (s.name||''), '', '', '', '']);
+    return pForm([['الصف / الفصل',[v.grade,v.cls].filter(Boolean).join(' — ')],['المادة',v.subject],['الفصل الدراسي',v.term],['العام الدراسي',pYear()]])
+      + pGrid(['م','رقم الجلوس','الاسم',`الشفوي (${v.oral||''})`,`أعمال السنة (${v.work||''})`,'المجموع','ملاحظات'],
+          rows,['6%','12%','38%','12%','14%','10%','8%'])
+      + pNote('عدد الطلاب في الكشف: '+(list.length||'—')+'. تُرصد الدرجات بالحبر الأزرق وتُراجع قبل التسليم.');
+  }, landscape:true, signs:['معلم المادة','رئيس الكنترول','شيخ المعهد']});
+
+addPaper('edu', {id:'edu_follow', name:'كشف متابعة الواجبات والأنشطة', official:false,
+  hint:'متابعة أسبوعية لتسليم الواجبات والأنشطة لكل طالب في الفصل.',
+  src:'مبني على كشوف المتابعة الأسبوعية المتعارف عليها', srcUrl:'',
+  fields:[{k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'cls',l:'الفصل',t:'select',opts:pClassPickerOpts},
+    {k:'subject',l:'المادة',t:'select',opts:pSubjectOpts},{k:'weeks',l:'عدد الأسابيع',t:'number',def:4},
+    {k:'month',l:'الشهر',t:'select',opts:['سبتمبر','أكتوبر','نوفمبر','ديسمبر','يناير','فبراير','مارس','أبريل','مايو']}],
+  build:v=>{
+    const n=Math.max(1,Math.min(8,Number(v.weeks)||4));
+    const heads=['م','رقم الجلوس','الاسم']; for(let i=1;i<=n;i++) heads.push('أسبوع '+i); heads.push('ملاحظات');
+    const list=studentRowsOf(v.grade,v.cls);
+    const rows=(list.length?list:[1,2,3,4,5,6,7,8,9,10]).map((s,i)=>[String(i+1),(s.seat||''),(s.name||'')].concat(Array(n+1).fill('')));
+    const w=['6%','10%','32%']; for(let i=0;i<n;i++) w.push(Math.round(34/n)+'%'); w.push('10%');
+    return pForm([['الصف / الفصل',[v.grade,v.cls].filter(Boolean).join(' — ')],['المادة',v.subject],['الشهر',v.month]])
+      + pGrid(heads, rows, w)
+      + pNote('العلامة: ✓ سلّم — ✗ لم يسلّم — غ غائب.');
+  }, landscape:true, signs:['معلم المادة','وكيل المعهد']});
+
+/* ============ ٢) إدارة الطلاب ============ */
+addPaper('students', {id:'stu_file', name:'استمارة بيانات طالب (ملف الطالب)', official:true,
+  hint:'البيانات الكاملة للطالب وولي الأمر — تتعبأ تلقائيًا لو اخترت الطالب من القائمة.',
+  src:'برنامج شئون الطلاب بالمعاهد الأزهرية (بوابة الأزهر) — بيانات الطالب المعتمدة', srcUrl:AZHAR_SRC.students_gate,
+  fields:[{k:'student',l:'اختيار الطالب من البيانات',t:'student',full:1},
+    {k:'name',l:'اسم الطالب رباعي',t:'text',full:1},{k:'code',l:'كود الطالب',t:'text'},{k:'nid',l:'الرقم القومي',t:'text'},
+    {k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'cls',l:'الفصل',t:'text'},{k:'seat',l:'رقم الجلوس',t:'text'},
+    {k:'birth',l:'تاريخ الميلاد',t:'date'},{k:'gender',l:'النوع',t:'select',opts:['ذكر','أنثى']},
+    {k:'nationality',l:'الجنسية',t:'text'},{k:'madhab',l:'المذهب الفقهي',t:'text'},{k:'vision',l:'حالة الإبصار',t:'text'},
+    {k:'newOrRepeat',l:'مستجد / معيد',t:'select',opts:['مستجد','معيد']},{k:'status',l:'الحالة',t:'select',opts:['مقيد','محول','منقطع','متخرج']},
+    {k:'guardian',l:'اسم ولي الأمر',t:'text'},{k:'guardianJob',l:'وظيفة ولي الأمر',t:'text'},
+    {k:'phone',l:'هاتف ولي الأمر',t:'tel'},{k:'address',l:'العنوان',t:'text',full:1},
+    {k:'instCode',l:'كود المعهد',t:'text'},{k:'idaraCode',l:'كود الإدارة',t:'text'},{k:'regionCode',l:'كود المنطقة',t:'text'}],
+  build:v=>pForm([['اسم الطالب',v.name],['كود الطالب',v.code],['الرقم القومي',v.nid],['الصف / الفصل',[v.grade,v.cls].filter(Boolean).join(' — ')],
+      ['رقم الجلوس',v.seat],['تاريخ الميلاد',fmtDate(v.birth)],['النوع',v.gender],['الجنسية',v.nationality],['المذهب الفقهي',v.madhab],
+      ['حالة الإبصار',v.vision],['مستجد / معيد',v.newOrRepeat],['الحالة',v.status],['اسم ولي الأمر',v.guardian],['وظيفة ولي الأمر',v.guardianJob],
+      ['هاتف ولي الأمر',v.phone],['العنوان',v.address],['كود المعهد',v.instCode],['كود الإدارة',v.idaraCode],['كود المنطقة',v.regionCode]])
+    + `<p style="font-size:10.5pt;margin-top:8px">أقر أنا ولي الأمر بصحة البيانات المذكورة أعلاه، وأتحمل مسئولية أي خطأ فيها، وأتعهد بمتابعة ابني/ابنتي وحضوره.</p>`,
+  signs:['ولي الأمر','مسؤول شئون الطلاب','شيخ المعهد']});
+
+addPaper('students', {id:'stu_decl', name:'إقرار ولي الأمر بالتعهد والمتابعة', official:false,
+  hint:'إقرار يُوقّع عند القيد أو عند تكرار الغياب.',
+  src:'مبني على الإقرارات المتعارف عليها في المعاهد الأزهرية', srcUrl:'',
+  fields:[{k:'student',l:'اختيار الطالب',t:'student',full:1},{k:'name',l:'اسم الطالب',t:'text',full:1},
+    {k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'cls',l:'الفصل',t:'text'},
+    {k:'guardian',l:'اسم ولي الأمر',t:'text'},{k:'phone',l:'الهاتف',t:'tel'},
+    {k:'reason',l:'سبب الإقرار',t:'select',opts:['قيد جديد','تكرار غياب','تكرار مخالفة سلوكية','تعثر دراسي','أخرى']},
+    {k:'notes',l:'التزامات إضافية',t:'textarea',full:1,h:60}],
+  build:v=>`<p style="font-size:12pt;line-height:2.1">أقر أنا / <b>${esc(v.guardian||'................')}</b> ولي أمر الطالب/ة <b>${esc(v.name||'................')}</b>
+      بالصف <b>${esc(v.grade||'....')}</b> فصل <b>${esc(v.cls||'....')}</b> بالمعهد المذكور أعلاه، بأنني قد علمت بلائحة المعهد الداخلية وواجبات الطالب، وأتعهد بالآتي:</p>
+    <ol style="font-size:11.5pt;line-height:2">
+      <li>متابعة الطالب/ة في الحضور والانصراف، وإبلاغ المعهد بأي سبب للغياب في حينه.</li>
+      <li>المتابعة الأسبوعية للواجبات والاختبارات، والحضور عند استدعائي من المعهد.</li>
+      <li>الالتزام بالزي الأزهري والسلوك المنضبط داخل المعهد وخارجه.</li>
+      <li>عدم الاعتراض على الإجراءات التأديبية المقررة في لائحة المعهد.</li>
+    </ol>
+    ${v.reason?`<p style="font-size:11.5pt">سبب الإقرار: <b>${esc(v.reason)}</b></p>`:''}
+    ${v.notes?`<p style="font-size:11.5pt">التزامات إضافية: ${esc(v.notes)}</p>`:''}
+    <p style="font-size:11.5pt">الهاتف: ${esc(v.phone||'................')} — التاريخ: ${fmtDate(todayISO())}</p>`,
+  signs:['ولي الأمر','مسؤول شئون الطلاب','شيخ المعهد']});
+
+addPaper('students', {id:'stu_enroll', name:'شهادة قيد / بيان حالة طالب', official:true,
+  hint:'شهادة رسمية بأن الطالب مقيد بالمعهد في العام الدراسي الحالي.',
+  src:'نموذج إثبات قيد طالب أزهري (خدمات الطالب الإلكترونية — الأزهر)', srcUrl:AZHAR_SRC.students_gate,
+  fields:[{k:'student',l:'اختيار الطالب',t:'student',full:1},{k:'name',l:'اسم الطالب',t:'text',full:1},
+    {k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'cls',l:'الفصل',t:'text'},{k:'seat',l:'رقم الجلوس',t:'text'},
+    {k:'nid',l:'الرقم القومي',t:'text'},{k:'birth',l:'تاريخ الميلاد',t:'date'},{k:'nationality',l:'الجنسية',t:'text'},
+    {k:'purpose',l:'الجهة الموجه إليها / الغرض',t:'text',full:1},{k:'toWhom',l:'السيد / الجهة',t:'text',full:1}],
+  build:v=>`<p style="font-size:12pt;line-height:2.1">يشهد المعهد المذكور أعلاه بأن الطالب/ة:</p>
+    ${pForm([['الاسم',v.name],['الصف / الفصل',[v.grade,v.cls].filter(Boolean).join(' — ')],['رقم الجلوس',v.seat],['الرقم القومي',v.nid],['تاريخ الميلاد',fmtDate(v.birth)],['الجنسية',v.nationality]])}
+    <p style="font-size:12pt;line-height:2.1">مقيد/ة بالمعهد في العام الدراسي <b>${pYear()}</b>، وحالته مقيد ومنتظم في الدراسة.</p>
+    <p style="font-size:12pt;line-height:2.1">${v.toWhom?'السيد: '+esc(v.toWhom)+' — ':''}${v.purpose?'الغرض: '+esc(v.purpose):'وقد أُعطيت له/لها هذه الشهادة بناءً على طلبه دون أدنى مسئولية على المعهد تجاه أي جهة أخرى.'}</p>`,
+  signs:['مسؤول شئون الطلاب','شيخ المعهد']});
+
+addPaper('students', {id:'stu_transfer', name:'طلب تحويل طالب (إلى / من المعهد)', official:false,
+  hint:'طلب التحويل وموافقة المعهد والجهة المنقول إليها.',
+  src:'مبني على نماذج التحويل بين المعاهد الأزهرية', srcUrl:'',
+  fields:[{k:'student',l:'اختيار الطالب',t:'student',full:1},{k:'name',l:'اسم الطالب',t:'text',full:1},
+    {k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'seat',l:'رقم الجلوس',t:'text'},
+    {k:'dir',l:'نوع التحويل',t:'select',opts:['من المعهد إلى معهد آخر','إلى المعهد من معهد آخر']},
+    {k:'toInst',l:'المعهد الآخر',t:'text',full:1},{k:'toIdara',l:'الإدارة / المنطقة',t:'text'},
+    {k:'reason',l:'سبب التحويل',t:'textarea',full:1,h:60},{k:'guardian',l:'مقدم الطلب (ولي الأمر)',t:'text'},
+    {k:'phone',l:'الهاتف',t:'tel'}],
+  build:v=>`<p style="font-size:12pt;line-height:2.05">أتقدم أنا / <b>${esc(v.guardian||'................')}</b> ولي أمر الطالب/ة <b>${esc(v.name||'................')}</b>
+      بالصف <b>${esc(v.grade||'....')}</b> برقم جلوس <b>${esc(v.seat||'....')}</b>، بطلب <b>${esc(v.dir||'تحويل')}</b> ${v.toInst?'إلى/من <b>'+esc(v.toInst)+'</b>':''} ${v.toIdara?'('+esc(v.toIdara)+')':''}.</p>
+    ${pForm([['سبب التحويل',v.reason],['هاتف ولي الأمر',v.phone]])}
+    <p style="font-size:11pt;line-height:2.1">وعليه نرجو التكرم بالموافقة، وقد أُرفق بالمعهد ما يفيد سداد المستحقات المالية حتى تاريخ الطلب.</p>
+    <table style="margin-top:6px"><tr><th style="width:50%">رأي المعهد</th><td>&nbsp;</td></tr><tr><th>اعتماد الإدارة التعليمية</th><td>&nbsp;</td></tr></table>`,
+  signs:['ولي الأمر','مسؤول شئون الطلاب','شيخ المعهد']});
+
+addPaper('students', {id:'stu_absence', name:'إخطار ولي الأمر بغياب الطالب', official:false,
+  hint:'إخطار رسمي بتكرار الغياب مع بيان أيام الغياب.',
+  src:'مبني على إخطارات الغياب المتعارف عليها (تعليمات المتابعة اليومية)', srcUrl:'',
+  fields:[{k:'student',l:'اختيار الطالب',t:'student',full:1},{k:'name',l:'اسم الطالب',t:'text',full:1},
+    {k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'cls',l:'الفصل',t:'text'},
+    {k:'days',l:'أيام الغياب (سطر لكل يوم)',t:'textarea',full:1,h:70},
+    {k:'count',l:'عدد أيام الغياب',t:'number'},{k:'guardian',l:'ولي الأمر',t:'text'},{k:'phone',l:'الهاتف',t:'tel'},
+    {k:'date',l:'تاريخ الإخطار',t:'date',def:()=>todayISO()}],
+  build:v=>{
+    const list=(v.days||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    return `<p style="font-size:12pt;line-height:2.1">السيد / <b>${esc(v.guardian||'................')}</b> ولي أمر الطالب/ة <b>${esc(v.name||'................')}</b>
+      بالصف <b>${esc(v.grade||'....')}</b> فصل <b>${esc(v.cls||'....')}</b>.</p>
+    <p style="font-size:12pt;line-height:2.1">نفيدكم بأن الطالب/ة تغيّب عن الحضور في الأيام التالية:</p>
+    ${pGrid(['م','اليوم / التاريخ','ملاحظات'], (list.length?list:['','','']).map((d,i)=>[String(i+1),d,'']), ['8%','52%','40%'])}
+    <p style="font-size:12pt;line-height:2.1">وإجمالي أيام الغياب: <b>${esc(v.count||list.length||'....')}</b> يومًا، وهو ما يخالف لائحة المعهد الداخلية.
+      ونرجو حضوركم لمقابلة شيخ المعهد خلال ثلاثة أيام من تاريخ هذا الإخطار، لبحث أسباب الغياب واتخاذ اللازم.</p>
+    <p style="font-size:11pt">تاريخ الإخطار: ${fmtDate(v.date)} — هاتف المعهد: ${esc(db.settings.phone||'................')}</p>`;
+  }, signs:['مسؤول شئون الطلاب','شيخ المعهد']});
+
+addPaper('students', {id:'stu_list', name:'كشف طلاب الصف بأرقام الجلوس', official:false,
+  hint:'كشف رسمي بأسماء طلاب صف/فصل وأرقام جلوسهم — يُسحب من البيانات مباشرة.',
+  src:'مبني على كشوف شئون الطلاب المعتمدة للامتحان', srcUrl:AZHAR_SRC.students_gate,
+  fields:[{k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'cls',l:'الفصل',t:'select',opts:pClassPickerOpts},
+    {k:'approved',l:'عبارة الاعتماد',t:'select',opts:['قائمة معتمدة لمن لهم حق دخول الامتحان','كشف طلاب مقيدين بالصف']}],
+  build:v=>{
+    const list=studentRowsOf(v.grade,v.cls);
+    const rows=(list.length?list:[1,2,3,4,5,6,7,8,9,10]).map((s,i)=>[String(i+1),s.seat||'',s.name||'',s.nid||'',s.status||'']);
+    return pForm([['الصف / الفصل',[v.grade,v.cls].filter(Boolean).join(' — ')],['العبارة',v.approved],['العام الدراسي',pYear()],['عدد الطلاب',String(list.length||'')]])
+      + pGrid(['م','رقم الجلوس','الاسم','الرقم القومي','الحالة'], rows, ['6%','12%','42%','26%','14%'])
+      + pNote('هذا الكشف معتمد من شئون الطلاب ويعرض على شيخ المعهد لاعتماده قبل تسليمه لرئيس الكنترول.');
+  }, landscape:true, signs:['مسؤول شئون الطلاب','رئيس الكنترول','شيخ المعهد']});
+
+/* ============ ٣) إدارة المعلمين والموظفين ============ */
+addPaper('staff', {id:'stf_file', name:'استمارة بيانات عامل / معلم (ملف العامل)', official:true,
+  hint:'بيانات العامل الكاملة: المؤهل والتخصص والتعيين والرقم القومي.',
+  src:'استمارة بيانات المدرس/الموظف المتعارف عليها + سجل بيانات منسوبي المعهد', srcUrl:AZHAR_SRC.staff_file,
+  fields:[{k:'staffPick',l:'اختيار من العاملين',t:'staff',full:1},
+    {k:'name',l:'الاسم رباعي',t:'text',full:1},{k:'nid',l:'الرقم القومي',t:'text'},{k:'job',l:'الوظيفة',t:'select',opts:()=>JOBS},
+    {k:'subject',l:'التخصص / المادة',t:'text'},{k:'qual',l:'المؤهل الدراسي',t:'text'},{k:'gradYear',l:'سنة التخرج',t:'text'},
+    {k:'hired',l:'تاريخ التعيين',t:'date'},{k:'load',l:'نصاب الحصص',t:'number'},{k:'phone',l:'الهاتف',t:'tel'},
+    {k:'nid2',l:'رقم التأمين / الكود الوظيفي',t:'text'},{k:'address',l:'العنوان',t:'text',full:1},
+    {k:'status',l:'الحالة الوظيفية',t:'select',opts:['على رأس العمل','إجازة','ندب','انتهاء خدمة']}],
+  build:v=>pForm([['الاسم',v.name],['الرقم القومي',v.nid],['الوظيفة',v.job],['التخصص / المادة',v.subject],['المؤهل',v.qual],
+      ['سنة التخرج',v.gradYear],['تاريخ التعيين',fmtDate(v.hired)],['نصاب الحصص',v.load],['الهاتف',v.phone],
+      ['الكود الوظيفي',v.nid2],['العنوان',v.address],['الحالة الوظيفية',v.status],['المعهد',pInst()]])
+    + pNote('تُرفق صورة المؤهل وصورة بطاقة الرقم القومي وشهادة التأمينات مع هذا الملف.'),
+  signs:['العامل','مسؤول شؤون العاملين','شيخ المعهد']});
+
+addPaper('staff', {id:'stf_duty', name:'كشف توزيع المهام والتكليفات (توقيع بالعلم)', official:true,
+  hint:'توزيع العمل على كل العاملين وتوقيعهم بالعلم — مطلوب في تعليمات الامتحانات.',
+  src:'تعليمات امتحانات النقل لشيوخ المعاهد — توزيع العمل وتوقيع العاملين بالعلم (النبأ ٢/١٢/٢٠٢٥)', srcUrl:AZHAR_SRC.transport,
+  fields:[{k:'date',l:'التاريخ',t:'date',def:()=>todayISO()},{k:'occasion',l:'المناسبة',t:'select',opts:['أعمال الامتحانات','العمل اليومي','الأنشطة والفعاليات']},
+    {k:'rows',l:'التكليفات (اسم — التكليف) سطر لكل واحد',t:'textarea',full:1,h:120}],
+  build:v=>{
+    const list=(v.rows||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    const rows=(list.length?list:['','','','','','']).map((r,i)=>{
+      const parts=r.split(/[—\-–:]+/); const who=(parts[0]||'').trim(); const what=(parts.slice(1).join(' — ')||'').trim();
+      return [String(i+1), who, what, ''];
+    });
+    return pForm([['المناسبة',v.occasion],['التاريخ',fmtDate(v.date)]])
+      + pGrid(['م','الاسم','العمل المكلف به','التوقيع بالعلم'], rows, ['6%','28%','44%','22%'])
+      + pNote('يُوقّع كل عامل أمام ما كُلّف به بالعلم، ويُحفظ الكشف بملف أعمال المعهد.');
+  }, landscape:true, signs:['شيخ المعهد','وكيل المعهد']});
+
+addPaper('staff', {id:'stf_att', name:'كشف توقيع الحضور والانصراف الشهري', official:true,
+  hint:'كشف شهري لتوقيع العاملين حضورًا وانصرافًا.',
+  src:'كشوف الحضور والانصراف المعتمدة في تعليمات الامتحانات + النموذج الشهري المتعارف عليه', srcUrl:AZHAR_SRC.attendance_sheet,
+  fields:[{k:'month',l:'الشهر',t:'select',opts:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']},
+    {k:'names',l:'أسماء العاملين (سطر لكل اسم)',t:'textarea',full:1,h:120}],
+  build:v=>{
+    const list=(v.names||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    const names=list.length?list:(db.staff||[]).map(s=>s.name).slice(0,12);
+    const rows=(names.length?names:['','','','','']).map((n,i)=>[String(i+1),n,'','','']);
+    return pForm([['الشهر',v.month],['العام الدراسي',pYear()],['عدد العاملين',String(names.length||'')]])
+      + pGrid(['م','الاسم','الحضور (التوقيع)','الانصراف (التوقيع)','ملاحظات'], rows, ['6%','34%','22%','22%','16%'])
+      + pNote('تُراجع الكشوف آخر كل شهر، وتُرفق بمستندات المرتبات.');
+  }, landscape:true, signs:['مسؤول شؤون العاملين','وكيل المعهد','شيخ المعهد']});
+
+addPaper('staff', {id:'stf_leave', name:'طلب إجازة / إذن انصراف', official:false,
+  hint:'طلب إجازة أو إذن بخروج مبكر مع الاعتماد.',
+  src:'مبني على نماذج الإجازات المتعارف عليها', srcUrl:'',
+  fields:[{k:'staffPick',l:'مقدم الطلب',t:'staff',full:1},{k:'name',l:'الاسم',t:'text',full:1},
+    {k:'job',l:'الوظيفة',t:'select',opts:()=>JOBS},{k:'type',l:'نوع الطلب',t:'select',opts:['إجازة عارضة','إجازة اعتيادية','إذن انصراف مبكر','إذن تأخير']},
+    {k:'from',l:'من تاريخ',t:'date'},{k:'to',l:'إلى تاريخ',t:'date'},{k:'days',l:'عدد الأيام',t:'number'},
+    {k:'reason',l:'السبب',t:'textarea',full:1,h:60},{k:'alt',l:'من يقوم بالعمل بدلًا منه',t:'text'}],
+  build:v=>pForm([['الاسم',v.name],['الوظيفة',v.job],['نوع الطلب',v.type],['من',fmtDate(v.from)],['إلى',fmtDate(v.to)],
+      ['عدد الأيام',v.days],['البديل',v.alt],['السبب',v.reason]])
+    + pNote('يُقدَّم الطلب قبل موعده، ويُعتمد من وكيل المعهد ثم شيخ المعهد.'),
+  signs:['مقدم الطلب','وكيل المعهد','شيخ المعهد']});
+
+addPaper('staff', {id:'stf_eval', name:'تقرير كفاية وتقييم أداء المعلم', official:false,
+  hint:'تقييم سنوي/دوري لأداء المعلم بدرجات وملاحظات.',
+  src:'مبني على تقارير الكفاية المتعارف عليها', srcUrl:'',
+  fields:[{k:'staffPick',l:'المعلم',t:'staff',full:1},{k:'name',l:'اسم المعلم',t:'text',full:1},
+    {k:'subject',l:'المادة',t:'select',opts:pSubjectOpts},{k:'period',l:'فترة التقييم',t:'text',def:()=>'العام الدراسي '+pYear()},
+    {k:'notes',l:'ملاحظات المقيم',t:'textarea',full:1,h:70},{k:'result',l:'التقدير النهائي',t:'select',opts:['ممتاز','جيد جدًا','جيد','يحتاج متابعة']}],
+  build:v=>pForm([['المعلم',v.name],['المادة',v.subject],['فترة التقييم',v.period],['التقدير النهائي',v.result]])
+    + pGrid(['البند','الدرجة العظمى','الدرجة الممنوحة','ملاحظات'],[
+      ['الالتزام بالحضور والانصراف','10','',''],
+      ['التحضير وجودة الشرح','20','',''],
+      ['الالتزام بالمنهج والخطة','15','',''],
+      ['متابعة الطلاب والواجبات','15','',''],
+      ['الاختبارات والرصد','15','',''],
+      ['السلوك والتعاون مع الزملاء','10','',''],
+      ['الأنشطة والخدمة المجتمعية','15','',''],
+      ['المجموع','100','','']],['40%','18%','18%','24%'])
+    + `<p style="font-size:11.5pt;margin:8px 0 2px"><b>ملاحظات المقيم:</b></p>${pBox(esc(v.notes||''))}`,
+  signs:['المقيم','وكيل المعهد','شيخ المعهد']});
+
+addPaper('staff', {id:'stf_assign', name:'إقرار استلام عمل وتكليف إضافي', official:false,
+  hint:'إقرار من العامل باستلامه العمل والعهد المكلف بها.',
+  src:'مبني على إقرارات استلام العمل المتعارف عليها', srcUrl:'',
+  fields:[{k:'staffPick',l:'العامل',t:'staff',full:1},{k:'name',l:'الاسم',t:'text',full:1},
+    {k:'job',l:'الوظيفة',t:'select',opts:()=>JOBS},{k:'duty',l:'العمل المكلف به',t:'text',full:1},
+    {k:'items',l:'العهد المستلمة (سطر لكل عهدة)',t:'textarea',full:1,h:70},
+    {k:'date',l:'تاريخ التكليف',t:'date',def:()=>todayISO()}],
+  build:v=>`<p style="font-size:12pt;line-height:2.1">أقر أنا / <b>${esc(v.name||'................')}</b> بوظيفة <b>${esc(v.job||'....')}</b> بالمعهد المذكور أعلاه،
+      بأنني استلمت العمل المكلف به وهو: <b>${esc(v.duty||'................')}</b> بتاريخ <b>${fmtDate(v.date)}</b>، وبأنني على علم بلوائح المعهد وتعليماته.</p>
+    <p style="font-size:11.5pt;margin:8px 0 2px"><b>العهد المستلمة:</b></p>
+    ${pGrid(['م','العهدة','العدد','الحالة'], (v.items||'').split('\n').map(x=>x.trim()).filter(Boolean).map((x,i)=>[String(i+1),x,'','']).concat([['1','','',''],['2','','','']]).slice(0,Math.max(3,(v.items||'').split('\n').filter(x=>x.trim()).length)), ['8%','52%','15%','25%'])}`,
+  signs:['العامل','مسؤول العهدة','شيخ المعهد']});
+
+/* ============ ٤) الجداول والمواعيد ============ */
+addPaper('sched', {id:'sch_timetable', name:'جدول الحصص الأسبوعي (نموذج فارغ)', official:false,
+  hint:'شبكة الأسبوع كاملة للحصص — تُطبع فارغة أو يُكتب فيها بخط اليد.',
+  src:'مبني على الجدول المدرسي المتعارف عليه في المعاهد الأزهرية', srcUrl:'',
+  fields:[{k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'cls',l:'الفصل',t:'select',opts:pClassPickerOpts},
+    {k:'periods',l:'عدد الحصص في اليوم',t:'number',def:7},{k:'term',l:'الفصل الدراسي',t:'select',opts:['الأول','الثاني']}],
+  build:v=>{
+    const n=Math.max(4,Math.min(9,Number(v.periods)||7));
+    const days=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+    const heads=['اليوم']; for(let i=1;i<=n;i++) heads.push('الحصة '+i);
+    const rows=days.map(d=>[d].concat(Array(n).fill('')));
+    const w=['12%']; for(let i=0;i<n;i++) w.push(Math.round(88/n)+'%');
+    return pForm([['الصف / الفصل',[v.grade,v.cls].filter(Boolean).join(' — ')],['الفصل الدراسي',v.term],['العام الدراسي',pYear()]])
+      + pGrid(heads, rows, w)
+      + pNote('يُعلّق الجدول في مكان ظاهر بالفصل، وأي تعديل يُعتمد من وكيل المعهد.');
+  }, landscape:true, signs:['وكيل المعهد','شيخ المعهد']});
+
+addPaper('sched', {id:'sch_load', name:'كشف توزيع الحصص على المعلمين', official:true,
+  hint:'نصاب كل معلم من الحصص والمواد والفصول.',
+  src:'تعليمات تنظيم العمل بالمعهد (توزيع العمل على العاملين)', srcUrl:AZHAR_SRC.transport,
+  fields:[{k:'rows',l:'التوزيع (المعلم — المادة — الفصول — عدد الحصص) سطر لكل معلم',t:'textarea',full:1,h:130}],
+  build:v=>{
+    let list=(v.rows||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    if(!list.length && (db.lessonload||[]).length){
+      list=(db.lessonload||[]).map(x=>[x.teacher,x.subject,x.grade,x.class,x.hours||''].filter(Boolean).join(' — '));
+    }
+    const rows=(list.length?list:['','','','','','','','']).map((r,i)=>{
+      const p=r.split('—').map(x=>x.trim());
+      return [String(i+1), p[0]||'', p[1]||'', p.slice(2,4).join(' / '), p[4]||'', ''];
+    });
+    return pGrid(['م','المعلم','المادة','الفصول','عدد الحصص','التوقيع'], rows, ['6%','26%','20%','22%','12%','14%'])
+      + pNote('مجموع الحصص الموزعة: ......... حصة. يُعتمد التوزيع قبل بداية العام الدراسي.');
+  }, landscape:true, signs:['وكيل المعهد','شيخ المعهد']});
+
+addPaper('sched', {id:'sch_duty', name:'جدول الإشراف اليومي (المناوبة)', official:false,
+  hint:'توزيع الإشراف اليومي على العاملين بالفناء والأدوار.',
+  src:'مبني على جداول المناوبة والإشراف المتعارف عليها', srcUrl:'',
+  fields:[{k:'week',l:'الأسبوع / الفترة',t:'text',def:()=>'الأسبوع الأول'},
+    {k:'rows',l:'الإشراف (اليوم — المشرف — المكان) سطر لكل يوم',t:'textarea',full:1,h:90}],
+  build:v=>{
+    const days=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+    const typed=(v.rows||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    const rows=days.map((d,i)=>{
+      const t=typed[i]||''; const p=t.split('—').map(x=>x.trim());
+      return [d, p[1]||'', p[2]||'', ''];
+    });
+    return pForm([['الفترة',v.week],['العام الدراسي',pYear()]])
+      + pGrid(['اليوم','المشرف','مكان الإشراف','التوقيع'], rows, ['18%','34%','30%','18%'])
+      + pNote('يبدأ الإشراف قبل الطابور وينتهي بعد انصراف آخر طالب.');
+  }, signs:['وكيل المعهد','شيخ المعهد']});
+
+addPaper('sched', {id:'sch_exam', name:'جدول الامتحانات (إعلان للطلاب)', official:true,
+  hint:'جدول الامتحانات التحريرية — يُسحب من امتحانات التطبيق لو مسجلة.',
+  src:'تعليمات امتحانات النقل — إعلان الجداول في مكان ظاهر قبل الامتحان', srcUrl:AZHAR_SRC.guide,
+  fields:[{k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'term',l:'الفصل الدراسي',t:'select',opts:['الأول','الثاني']},
+    {k:'from',l:'تبدأ في',t:'date'},{k:'rows',l:'إضافة/تعديل (المادة — التاريخ) سطر لكل مادة',t:'textarea',full:1,h:90}],
+  build:v=>{
+    const typed=(v.rows||'').split('\n').map(x=>x.trim()).filter(Boolean).map(r=>r.split('—').map(x=>x.trim()));
+    let list=typed;
+    if(!list.length){
+      list=(db.exams||[]).filter(e=>!v.grade||e.grade===v.grade).map(e=>[e.subject||'',e.date||'']);
+    }
+    const rows=(list.length?list:['','','','','','',''].map(()=>['',''])).map((r,i)=>[String(i+1),r[0]||'',fmtDate(r[1]||''),'', '']);
+    return pForm([['الصف',v.grade],['الفصل الدراسي',v.term],['تبدأ الامتحانات',fmtDate(v.from)],['العام الدراسي',pYear()]])
+      + pGrid(['م','المادة','اليوم والتاريخ','الزمن','ملاحظات'], rows, ['6%','30%','24%','14%','26%'])
+      + pNote('يُعلن الجدول في مكان ظاهر بالمعهد قبل بدء الامتحانات بوقت كاف.');
+  }, signs:['رئيس الكنترول','شيخ المعهد']});
+
+addPaper('sched', {id:'sch_year', name:'الخطة الزمنية للعام الدراسي', official:false,
+  hint:'خريطة العام: الدراسة والامتحانات والإجازات والمناسبات.',
+  src:'مبني على الخطة الزمنية المعتمدة من قطاع المعاهد', srcUrl:'',
+  fields:[{k:'rows',l:'البنود (البيان — من — إلى) سطر لكل بند',t:'textarea',full:1,h:110}],
+  build:v=>{
+    const def=[['بداية الدراسة','',''],['امتحانات نصف العام','',''],['إجازة نصف العام','',''],
+      ['امتحانات آخر العام','',''],['إجازة آخر العام','',''],['الدور الثاني','','']];
+    const typed=(v.rows||'').split('\n').map(x=>x.trim()).filter(Boolean).map(r=>r.split('—').map(x=>x.trim()));
+    const rows=(typed.length?typed:def).map((r,i)=>[String(i+1),r[0]||'',r[1]||'',r[2]||'']);
+    return pForm([['العام الدراسي',pYear()],['المعهد',pInst()]])
+      + pGrid(['م','البيان','من','إلى'], rows, ['6%','50%','22%','22%']);
+  }, signs:['وكيل المعهد','شيخ المعهد']});
+
+/* ============ ٥) الامتحانات والتقييم — نماذج الكنترول ============ */
+const CONTROL_SRC = {
+  open_env:{src:'تعليمات امتحانات النقل — لجنة فض مظاريف الأسئلة وتوقيع الحاضرين على المحضر', srcUrl:AZHAR_SRC.guide, official:true},
+  handover:{src:'تعليمات امتحانات النقل — تسليم أوراق الإجابة برئاسة الكنترول بحافظة تسليم وتسلم', srcUrl:AZHAR_SRC.transport, official:true},
+  correction:{src:'تعليمات امتحانات النقل — محضر تصحيح لكل مظروف بتوقيع المصحح والمراجع الفني والعددي', srcUrl:AZHAR_SRC.guide, official:true},
+  cheating:{src:'مبني على محاضر إثبات حالة الغش المتعارف عليها', srcUrl:'', official:false},
+  absence:{src:'تعليمات امتحانات النقل — كشوف حضور وانصراف اللجان', srcUrl:AZHAR_SRC.transport, official:true},
+  missed:{src:'تعليمات امتحانات النقل — تحرير محاضر التخلف بعد ١٥ دقيقة من بدء الامتحان', srcUrl:AZHAR_SRC.transport, official:true},
+  env_cover:{src:'مبني على أغلفة مظاريف أوراق الإجابة المتعارف عليها', srcUrl:'', official:false},
+  sealing:{src:'تعليمات امتحانات النقل — تشميع حجرة الكنترول ومكان حفظ الأسئلة بالشمع الأحمر', srcUrl:AZHAR_SRC.transport, official:true},
+  match:{src:'تعليمات امتحانات النقل — مطابقة الرصد والمراجعة قبل إعلان النتيجة', srcUrl:AZHAR_SRC.guide, official:true},
+  kinship:{src:'تعليمات امتحانات النقل — إقرار العاملين بعدم وجود موانع قرابة + استمارة الإفادة بالموانع', srcUrl:AZHAR_SRC.prep, official:true},
+  invig:{src:'تعليمات امتحانات النقل — توزيع اللجان والملاحظين', srcUrl:AZHAR_SRC.guide, official:true}
+};
+(CONTROL_FORMS||[]).forEach(f=>{
+  const s=CONTROL_SRC[f.id]||{src:'مبني على النماذج المتعارف عليها',srcUrl:'',official:false};
+  addPaper('exams', Object.assign({}, f, {hint:s.src, src:s.src, srcUrl:s.srcUrl, official:s.official}));
+});
+
+addPaper('exams', {id:'ex_prep', name:'استمارة إعداد المعهد لامتحانات الفصل الدراسي', official:true,
+  hint:'استمارة واحدة: تشكيل الكنترول + حصر أعداد الطلاب واللجان + إحصاء المعلمين + إفادة الموانع.',
+  src:'استمارة تقرير استعداد المعهد لامتحانات الفصل الدراسي (متداولة من إدارات المعاهد الأزهرية، نوفمبر ٢٠٢٦)', srcUrl:AZHAR_SRC.prep,
+  fields:[{k:'term',l:'الفصل الدراسي',t:'select',opts:['الأول','الثاني']},
+    {k:'members',l:'أعضاء الكنترول (الاسم — الوظيفة — التخصص — العمل المكلف به) سطر لكل عضو',t:'textarea',full:1,h:110},
+    {k:'teachers',l:'عدد المعلمين الذين لهم حق دخول اللجان',t:'number'},
+    {k:'blocked',l:'عدد العاملين الذين لديهم موانع',t:'number'},
+    {k:'notes',l:'ملاحظات',t:'textarea',full:1,h:50}],
+  build:v=>{
+    const mem=(v.members||'').split('\n').map(x=>x.trim()).filter(Boolean).map(r=>r.split('—').map(x=>x.trim()));
+    const memRows=(mem.length?mem:['','','',''].map(()=>['','','',''])).map((r,i)=>[String(i+1),r[0]||'',r[1]||'',r[2]||'',r[3]||'','']);
+    const grades=gradesList();
+    const rows=grades.map((g,i)=>{
+      const n=db.students.filter(s=>s.grade===g&&s.status!=='محول').length;
+      return [String(i+1),g,String(n||''),'', ''];
+    });
+    return pForm([['المعهد',pInst()],['الفصل الدراسي',v.term],['العام الدراسي',pYear()]])
+      + `<p style="font-size:11.5pt;margin:8px 0 2px"><b>أولًا: تشكيل الكنترول</b></p>`
+      + pGrid(['م','الاسم','الوظيفة','التخصص','العمل المكلف به','التوقيع'], memRows, ['6%','22%','16%','16%','24%','16%'])
+      + `<p style="font-size:11.5pt;margin:10px 0 2px"><b>ثانيًا: حصر أعداد الطلاب واللجان</b></p>`
+      + pGrid(['م','الصف','عدد الطلاب','عدد اللجان','ملاحظات'], rows, ['6%','34%','18%','16%','26%'])
+      + `<p style="font-size:11.5pt;margin:10px 0 2px"><b>ثالثًا: إحصاء المعلمين والموانع</b></p>`
+      + pForm([['عدد المعلمين الذين لهم حق دخول اللجان',v.teachers],['عدد العاملين الذين لديهم موانع قرابة',v.blocked],
+          ['عدد أعضاء الكنترول',String(mem.length||'')],['ملاحظات',v.notes]])
+      ;
+  }, landscape:true, signs:['رئيس الكنترول','شيخ المعهد'],
+  footNote:'تُرفق بالاستمارة إفادة العاملين الذين لديهم موانع، وتُعتمد من شيخ المعهد وتُسلَّم لإدارة الامتحانات بالمنطقة.'});
+
+addPaper('exams', {id:'ex_committee', name:'محضر تشكيل لجنة النظام والمراقبة (معتمد)', official:true,
+  hint:'محضر تشكيل الكنترول المعتمد من الإدارة التعليمية.',
+  src:'تعليمات امتحانات النقل — إعداد محضر تشكيل لجنة النظام والمراقبة واعتماده من الإدارة التعليمية', srcUrl:AZHAR_SRC.transport,
+  fields:[{k:'year',l:'العام الدراسي',t:'text',def:()=>pYear()},{k:'term',l:'الفصل الدراسي',t:'select',opts:['الأول','الثاني']},
+    {k:'head',l:'رئيس الكنترول',t:'text'},{k:'members',l:'أعضاء اللجنة (الاسم — الوظيفة) سطر لكل عضو',t:'textarea',full:1,h:110},
+    {k:'date',l:'تاريخ التشكيل',t:'date',def:()=>todayISO()}],
+  build:v=>{
+    const mem=(v.members||'').split('\n').map(x=>x.trim()).filter(Boolean).map(r=>r.split('—').map(x=>x.trim()));
+    const rows=(mem.length?mem:['','','','',''].map(()=>['',''])).map((r,i)=>[String(i+1),r[0]||'',r[1]||'',r[2]||'']);
+    return `<p style="font-size:12pt;line-height:2.1">بالمعهد المذكور أعلاه، وفي يوم <b>${esc(dayName(v.date))}</b> الموافق <b>${fmtDate(v.date)}</b>،
+      تم تشكيل لجنة النظام والمراقبة لامتحانات الفصل الدراسي <b>${esc(v.term||'')}</b> للعام الدراسي <b>${esc(v.year||pYear())}</b> على النحو التالي:</p>`
+      + pGrid(['م','الاسم','الوظيفة','العمل المكلف به','التوقيع'], rows, ['6%','28%','22%','28%','16%'])
+      + pForm([['رئيس الكنترول',v.head]])
+      + pNote('تُعتمد اللجنة من الإدارة التعليمية التابعة، ولا يشارك في أعمالها من لديه مانع قرابة أو مانع قانوني.');
+  }, signs:['رئيس الكنترول','شيخ المعهد','اعتماد الإدارة التعليمية']});
+
+addPaper('exams', {id:'ex_block', name:'إفادة العاملين ذوي موانع القرابة', official:true,
+  hint:'حصر العاملين الذين لديهم موانع من المشاركة في الامتحانات أو الكنترول أو التصحيح.',
+  src:'استمارة إفادة بالعاملين بالمعهد الذين لديهم موانع وتشكيل الكنترول (متداولة نوفمبر ٢٠٢٦) + تعليمات النقل', srcUrl:AZHAR_SRC.prep,
+  fields:[{k:'rows',l:'البيانات (الاسم — الوظيفة — الطالب/الصلة — نوع المانع) سطر لكل عامل',t:'textarea',full:1,h:110},
+    {k:'date',l:'التاريخ',t:'date',def:()=>todayISO()}],
+  build:v=>{
+    const list=(v.rows||'').split('\n').map(x=>x.trim()).filter(Boolean).map(r=>r.split('—').map(x=>x.trim()));
+    const rows=(list.length?list:['','','',''].map(()=>['','','',''])).map((r,i)=>[String(i+1),r[0]||'',r[1]||'',r[2]||'',r[3]||'']);
+    return `<p style="font-size:12pt;line-height:2.05">يفيد المعهد بأن العاملين المذكورين أدناه لديهم موانع قرابة أو موانع قانونية تحول دون مشاركتهم في أعمال الامتحانات
+      (الكنترول — الملاحظة — التصحيح) لامتحانات العام الدراسي <b>${pYear()}</b>:</p>`
+      + pGrid(['م','الاسم','الوظيفة','الطالب / الصلة','نوع المانع'], rows, ['6%','28%','20%','26%','20%'])
+      + pNote('من يثبت وجود مانع معه لا يُكلف بأي عمل من أعمال الامتحانات، ويُستبعد من الكنترول والتصحيح، ويُعمل على سد العجز بمذكرة للإدارة التعليمية.');
+  }, landscape:true, signs:['مسؤول شؤون العاملين','رئيس الكنترول','شيخ المعهد']});
+
+addPaper('exams', {id:'ex_shortage', name:'مذكرة عجز الملاحظين لمدير الإدارة', official:true,
+  hint:'مذكرة رسمية لطلب بدائل عند وجود عجز بسبب الموانع أو أعداد الطلاب.',
+  src:'تعليمات امتحانات النقل — مذكرة تفصيلية لمدير الإدارة لتوفير البدائل وسد العجز', srcUrl:AZHAR_SRC.transport,
+  fields:[{k:'to',l:'السيد',t:'text',def:()=>'مدير الإدارة التعليمية الأزهرية بالمراغة'},
+    {k:'need',l:'عدد الملاحظين المطلوب',t:'number'},{k:'have',l:'العدد المتاح',t:'number'},
+    {k:'reason',l:'سبب العجز',t:'textarea',full:1,h:60},{k:'date',l:'التاريخ',t:'date',def:()=>todayISO()}],
+  build:v=>`<p style="font-size:12pt;line-height:2.1">السيد / <b>${esc(v.to||'')}</b> &nbsp; حفظه الله</p>
+    <p style="font-size:12pt;line-height:2.1">تحية طيبة وبعد،،،</p>
+    <p style="font-size:12pt;line-height:2.1">بالإشارة إلى الاستعداد لامتحانات الفصل الدراسي للعام <b>${pYear()}</b>،
+      نفيدكم بأن المعهد يحتاج إلى عدد <b>${esc(v.need||'....')}</b> ملاحظًا، والمتاح منه <b>${esc(v.have||'....')}</b> ملاحظًا،
+      بعجز قدره <b>${esc((Number(v.need)||0)-(Number(v.have)||0)||'....')}</b>، وذلك للأسباب التالية:</p>
+    ${pBox(esc(v.reason||''))}
+    <p style="font-size:12pt;line-height:2.1">ونرجو التكرم بإعمال شئونكم نحو توفير البدائل وسد العجز قبل بدء الامتحانات بوقت كافٍ.</p>
+    <p style="font-size:11pt">وتفضلوا بقبول وافر الاحترام — ${fmtDate(v.date)}</p>`,
+  signs:['شيخ المعهد']});
+
+addPaper('exams', {id:'ex_late', name:'إقرار الطالب المتأخر عن الحضور', official:true,
+  hint:'إقرار يُوقّعه الطالب عند دخوله بعد بدء الزمن (في حدود ١٥ دقيقة).',
+  src:'تعليمات امتحانات النقل — تمكين المتأخر من الدخول في حدود ١٥ دقيقة وأخذ إقرار عليه', srcUrl:AZHAR_SRC.transport,
+  fields:[{k:'student',l:'اختيار الطالب',t:'student',full:1},{k:'name',l:'اسم الطالب',t:'text',full:1},
+    {k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'seat',l:'رقم الجلوس',t:'text'},
+    {k:'subject',l:'المادة',t:'select',opts:pSubjectOpts},{k:'date',l:'التاريخ',t:'date',def:()=>todayISO()},
+    {k:'minutes',l:'دقائق التأخير',t:'number',def:10},{k:'inv',l:'الملاحظ',t:'text'}],
+  build:v=>`<p style="font-size:12pt;line-height:2.15">أقر أنا الطالب/ة <b>${esc(v.name||'................')}</b> رقم جلوس <b>${esc(v.seat||'....')}</b>
+      بالصف <b>${esc(v.grade||'....')}</b>، بأنني تأخرت عن موعد بدء امتحان مادة <b>${esc(v.subject||'....')}</b>
+      يوم <b>${esc(dayName(v.date))}</b> الموافق <b>${fmtDate(v.date)}</b> بمقدار <b>${esc(v.minutes||'....')}</b> دقيقة.</p>
+    <p style="font-size:12pt;line-height:2.15">وقد سُمح لي بالدخول وأداء الامتحان في الزمن المتبقي، وأتعهد بعدم التأخير مرة أخرى،
+      وأعلم أن الزمن الذي مضى لا يُعوَّض.</p>
+    <p style="font-size:11.5pt">الملاحظ الذي أخذ الإقرار: ${esc(v.inv||'................')}</p>`,
+  signs:['الطالب','الملاحظ','رئيس الكنترول']});
+
+addPaper('exams', {id:'ex_dist', name:'أغلفة توزيع أوراق الأسئلة على اللجان', official:true,
+  hint:'أغلفة مقصوصة: غلاف لكل لجنة بعدد أوراق الأسئلة.',
+  src:'تعليمات امتحانات النقل — عد وتوزيع الأوراق على اللجان في أغلفة توزيع الأسئلة', srcUrl:AZHAR_SRC.transport,
+  fields:[{k:'subject',l:'المادة',t:'select',opts:pSubjectOpts},{k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},
+    {k:'date',l:'التاريخ',t:'date',def:()=>todayISO()},{k:'halls',l:'عدد اللجان',t:'number',def:4},
+    {k:'counts',l:'عدد الأوراق لكل لجنة (أرقام متتالية، سطر لكل لجنة)',t:'textarea',full:1,h:70}],
+  build:v=>{
+    const n=Math.max(1,Math.min(12,Number(v.halls)||4));
+    const counts=(v.counts||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    let out='';
+    for(let i=1;i<=n;i++){
+      out+=`<div style="border:1px dashed #444;padding:8px;margin-bottom:6px;font-size:10.5pt">
+        <div style="display:flex;justify-content:space-between"><b>لجنة رقم: ${i}</b><span>${esc(pInst())}</span></div>
+        <div>المادة: <b>${esc(v.subject||'........')}</b> — الصف: <b>${esc(v.grade||'........')}</b> — التاريخ: <b>${fmtDate(v.date)}</b></div>
+        <div>عدد أوراق الأسئلة: <b>${esc(counts[i-1]||'..........')}</b> ورقة &nbsp;&nbsp; اسم المستلم: .................... &nbsp; التوقيع: ..............</div>
+      </div>`;
+    }
+    return `<p style="font-size:11pt">تُقص الأغلفة على الخطوط المتقطعة، ويُسلَّم كل غلاف للجنة بعد توقيع مستلمه.</p>`+out;
+  }, signs:['رئيس الكنترول']});
+
+addPaper('exams', {id:'ex_daily', name:'كشف حضور وانصراف الملاحظين في اللجنة', official:true,
+  hint:'توقيعات الملاحظين حضورًا وانصرافًا في كل فترة امتحانية.',
+  src:'تعليمات امتحانات النقل — متابعة الحضور والانصراف وتوزيع اللجان', srcUrl:AZHAR_SRC.transport,
+  fields:[{k:'subject',l:'المادة',t:'select',opts:pSubjectOpts},{k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},
+    {k:'date',l:'التاريخ',t:'date',def:()=>todayISO()},{k:'hall',l:'اللجنة',t:'text'},
+    {k:'names',l:'أسماء الملاحظين (سطر لكل اسم)',t:'textarea',full:1,h:90}],
+  build:v=>{
+    const list=(v.names||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    const rows=(list.length?list:['','','','']).map((n,i)=>[String(i+1),n,'','','']);
+    return pForm([['المادة',v.subject],['الصف',v.grade],['اللجنة',v.hall],['التاريخ',fmtDate(v.date)]])
+      + pGrid(['م','الاسم','الحضور','الانصراف','ملاحظات'], rows, ['6%','40%','20%','20%','14%']);
+  }, signs:['رئيس اللجنة','رئيس الكنترول']});
+
+/* ============ ٦) الإدارة المالية ============ */
+addPaper('finance', {id:'fin_receipt', name:'سند قبض (تحصيل رسوم / مبالغ)', official:true,
+  hint:'سند قبض مرقم بالاسم والمبلغ بالحروف وطريقة الدفع والتوقيعات.',
+  src:'نموذج سند قبض وسند صرف نقدي معتمد للصندوق المدرسي', srcUrl:AZHAR_SRC.voucher,
+  fields:[{k:'no',l:'رقم السند',t:'text'},{k:'date',l:'التاريخ',t:'date',def:()=>todayISO()},
+    {k:'from',l:'استلمنا من السيد',t:'text',full:1},{k:'student',l:'عن الطالب',t:'student',full:1},
+    {k:'amount',l:'المبلغ بالأرقام',t:'number'},{k:'amountWords',l:'المبلغ بالحروف',t:'text',full:1},
+    {k:'method',l:'طريقة الدفع',t:'select',opts:['نقدًا','شيك','تحويل بنكي','محفظة إلكترونية']},
+    {k:'purpose',l:'وذلك عن',t:'text',full:1},{k:'cashier',l:'أمين الصندوق',t:'text'}],
+  build:v=>`<div style="border:2px solid #333;padding:10px">
+    <div style="display:flex;justify-content:space-between;font-size:11.5pt"><b>سند قبض</b><span>رقم: ${esc(v.no||'........')} — التاريخ: ${fmtDate(v.date)}</span></div>
+    ${pForm([['استلمنا من السيد',v.from],['عن الطالب',v.student],['المبلغ بالأرقام',v.amount?fmtMoney(v.amount):''],['المبلغ بالحروف',v.amountWords],['طريقة الدفع',v.method],['وذلك عن',v.purpose],['أمين الصندوق',v.cashier]])}
+    <p style="font-size:9.5pt;margin-top:6px">لا يُعتد بهذا السند في حالة الكشط أو التعديل اليدوي.</p>
+  </div>`,
+  signs:['أمين الصندوق','المحاسب','ولي الأمر']});
+
+addPaper('finance', {id:'fin_pay', name:'سند صرف نقدي', official:true,
+  hint:'سند صرف من الصندوق بمبلغ وبيان والمستفيد والتوقيعات.',
+  src:'نموذج سند صرف مبالغ نقدية من الصندوق المدرسي', srcUrl:AZHAR_SRC.voucher,
+  fields:[{k:'no',l:'رقم السند',t:'text'},{k:'date',l:'التاريخ',t:'date',def:()=>todayISO()},
+    {k:'to',l:'اصرفوا للسيد',t:'text',full:1},{k:'amount',l:'المبلغ بالأرقام',t:'number'},
+    {k:'amountWords',l:'المبلغ بالحروف',t:'text',full:1},{k:'purpose',l:'وذلك عن',t:'text',full:1},
+    {k:'ref',l:'المستند المؤيد (فاتورة / مذكرة)',t:'text'}],
+  build:v=>`<div style="border:2px solid #333;padding:10px">
+    <div style="display:flex;justify-content:space-between;font-size:11.5pt"><b>سند صرف</b><span>رقم: ${esc(v.no||'........')} — التاريخ: ${fmtDate(v.date)}</span></div>
+    ${pForm([['اصرفوا للسيد',v.to],['المبلغ بالأرقام',v.amount?fmtMoney(v.amount):''],['المبلغ بالحروف',v.amountWords],['وذلك عن',v.purpose],['المستند المؤيد',v.ref]])}
+    <p style="font-size:9.5pt;margin-top:6px">يُرفق بالسند المستند المؤيد للصرف، ولا يُصرف مبلغ بدون اعتماد.</p>
+  </div>`,
+  signs:['المستفيد','أمين الصندوق','اعتماد شيخ المعهد']});
+
+addPaper('finance', {id:'fin_collect', name:'كشف تحصيل المصروفات', official:false,
+  hint:'كشف يومي/شهري بتحصيل المصروفات من الطلاب.',
+  src:'مبني على كشوف التحصيل المتعارف عليها في المعاهد', srcUrl:'',
+  fields:[{k:'month',l:'الشهر',t:'select',opts:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']},
+    {k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'fee',l:'قيمة الرسم',t:'number'},
+    {k:'rows',l:'سطور إضافية (الاسم — المبلغ) اختياري',t:'textarea',full:1,h:70}],
+  build:v=>{
+    const list=studentRowsOf(v.grade,'');
+    const rows=(list.length?list:['','','','','','','','','',''].map(()=>null)).map((s,i)=>{
+      return [String(i+1), s?(s.seat||''):'', s?(s.name||''):'', '', '', ''];
+    });
+    const total=(db.payments||[]).filter(p=>!v.month||true).reduce((a,p)=>a+(Number(p.amount)||0),0);
+    return pForm([['الشهر',v.month],['الصف',v.grade],['قيمة الرسم',v.fee?fmtMoney(v.fee):''],['العام الدراسي',pYear()]])
+      + pGrid(['م','رقم الجلوس','الاسم','المطلوب','المدفوع','المتبقي'], rows, ['6%','12%','36%','16%','15%','15%'])
+      + pNote('إجمالي المسدد في التطبيق حتى الآن: '+fmtMoney(total)+' جنيهًا. يُراجع الكشف مع أوراق التحصيل آخر الشهر.');
+  }, landscape:true, signs:['المحاسب','أمين الصندوق','شيخ المعهد']});
+
+addPaper('finance', {id:'fin_arrears', name:'كشف المتأخرات وإخطار ولي الأمر', official:false,
+  hint:'بيان المتأخرات المالية على الطالب مع إخطار لولي الأمر.',
+  src:'مبني على كشوف المتأخرات والإخطارات المالية المتعارف عليها', srcUrl:'',
+  fields:[{k:'student',l:'اختيار الطالب',t:'student',full:1},{k:'name',l:'اسم الطالب',t:'text',full:1},
+    {k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'cls',l:'الفصل',t:'text'},
+    {k:'due',l:'إجمالي المستحق',t:'number'},{k:'paid',l:'المسدد',t:'number'},
+    {k:'guardian',l:'ولي الأمر',t:'text'},{k:'phone',l:'الهاتف',t:'tel'},
+    {k:'deadline',l:'آخر موعد للسداد',t:'date'}],
+  build:v=>{
+    const rest=(Number(v.due)||0)-(Number(v.paid)||0);
+    return `<p style="font-size:12pt;line-height:2.05">السيد / <b>${esc(v.guardian||'................')}</b> ولي أمر الطالب/ة <b>${esc(v.name||'................')}</b>
+      بالصف <b>${esc(v.grade||'....')}</b> فصل <b>${esc(v.cls||'....')}</b>.</p>
+    ${pForm([['إجمالي المستحق',v.due?fmtMoney(v.due)+' جنيهًا':''],['المسدد',v.paid?fmtMoney(v.paid)+' جنيهًا':''],['المتبقي',rest?fmtMoney(rest)+' جنيهًا':'']])}
+    <p style="font-size:12pt;line-height:2.05">نرجو التكرم بسداد المبلغ المتبقي قبل <b>${v.deadline?fmtDate(v.deadline):'................'}</b>،
+      علمًا بأن عدم السداد يُعرض الأمر على إدارة المعهد لاتخاذ اللازم.</p>`;
+  }, signs:['المحاسب','شيخ المعهد']});
+
+addPaper('finance', {id:'fin_issue', name:'مذكرة صرف مستلزمات / أوراق من المخازن', official:true,
+  hint:'مذكرة صرف أوراق إجابة أو مستلزمات من مخازن المنطقة.',
+  src:'تعليمات امتحانات النقل — عمل مذكرة صرف أوراق الإجابة من إدارة المشتريات والمخازن بالمنطقة', srcUrl:AZHAR_SRC.transport,
+  fields:[{k:'date',l:'التاريخ',t:'date',def:()=>todayISO()},{k:'to',l:'الجهة',t:'text',def:()=>'إدارة المشتريات والمخازن بمنطقة سوهاج الأزهرية'},
+    {k:'items',l:'الأصناف (الصنف — الكمية) سطر لكل صنف',t:'textarea',full:1,h:90},
+    {k:'reason',l:'سبب الصرف',t:'textarea',full:1,h:50}],
+  build:v=>{
+    const list=(v.items||'').split('\n').map(x=>x.trim()).filter(Boolean).map(r=>r.split('—').map(x=>x.trim()));
+    const rows=(list.length?list:['','','',''].map(()=>['',''])).map((r,i)=>[String(i+1),r[0]||'',r[1]||'',r[2]||'']);
+    return `<p style="font-size:12pt;line-height:2.05">السيد / <b>${esc(v.to||'')}</b> &nbsp; حفظه الله</p>
+      <p style="font-size:12pt;line-height:2.05">نرجو التكرم بصرف المستلزمات التالية للمعهد:</p>`
+      + pGrid(['م','الصنف','الكمية','ملاحظات'], rows, ['6%','46%','20%','28%'])
+      + pForm([['سبب الصرف',v.reason],['التاريخ',fmtDate(v.date)]]);
+  }, signs:['مسؤول المخازن بالمعهد','وكيل المعهد','شيخ المعهد']});
+
+addPaper('finance', {id:'fin_pledge', name:'إقرار استلام عهدة مالية', official:false,
+  hint:'إقرار من أمين الصندوق أو المسؤول باستلام مبلغ/عهدة مالية.',
+  src:'مبني على إقرارات العهدة المالية المتعارف عليها', srcUrl:'',
+  fields:[{k:'name',l:'الاسم',t:'staff'},{k:'job',l:'الوظيفة',t:'select',opts:()=>JOBS},
+    {k:'amount',l:'المبلغ',t:'number'},{k:'words',l:'المبلغ بالحروف',t:'text',full:1},
+    {k:'purpose',l:'الغرض',t:'text',full:1},{k:'date',l:'التاريخ',t:'date',def:()=>todayISO()}],
+  build:v=>`<p style="font-size:12pt;line-height:2.1">أقر أنا / <b>${esc(v.name||'................')}</b> بوظيفة <b>${esc(v.job||'....')}</b>،
+    بأنني استلمت مبلغ <b>${v.amount?fmtMoney(v.amount)+' جنيهًا':''}</b> ${v.words?'('+esc(v.words)+')':''} من صندوق المعهد،
+    وذلك بغرض <b>${esc(v.purpose||'................')}</b>، وأتعهد برد المتبقي والمستندات المؤيدة للصرف.</p>
+    <p style="font-size:11pt">التاريخ: ${fmtDate(v.date)}</p>`,
+  signs:['المستلم','المحاسب','شيخ المعهد']});
+
+/* ============ ٧) الأخبار والإعلانات والأنشطة ============ */
+addPaper('news', {id:'nws_announce', name:'إعلان عام بالمعهد', official:false,
+  hint:'نموذج إعلان رسمي يُعلّق على لوحة الإعلانات.',
+  src:'مبني على إعلانات المعاهد المتعارف عليها', srcUrl:'',
+  fields:[{k:'title',l:'عنوان الإعلان',t:'text',full:1},{k:'body',l:'نص الإعلان',t:'textarea',full:1,h:110},
+    {k:'audience',l:'الموجه إلى',t:'select',opts:['الطلاب','أولياء الأمور','العاملون','الجميع']},
+    {k:'date',l:'تاريخ الإعلان',t:'date',def:()=>todayISO()},{k:'signer',l:'المعلن',t:'text',def:()=>'إدارة المعهد'}],
+  build:v=>`<div style="border:2px solid #333;padding:14px;min-height:180px">
+    <div style="text-align:center;font-size:14pt;font-weight:700;margin-bottom:8px">${esc(v.title||'إعلان')}</div>
+    <div style="font-size:11pt;margin-bottom:8px">إلى: <b>${esc(v.audience||'الجميع')}</b></div>
+    <div style="font-size:12pt;line-height:2.05;white-space:pre-wrap">${esc(v.body||'')}</div>
+    <div style="display:flex;justify-content:space-between;font-size:10.5pt;margin-top:16px"><span>${esc(v.signer||'')}</span><span>${fmtDate(v.date)}</span></div>
+  </div>`, signs:false});
+
+addPaper('news', {id:'nws_summon', name:'استدعاء ولي أمر ومحضر حضور', official:true,
+  hint:'خطاب استدعاء + محضر بما دار في المقابلة وما اتُّفق عليه.',
+  src:'نموذج استدعاء ولي أمر ومحضر حضور (نموذج إلكتروني متعارف عليه للطباعة A4)', srcUrl:AZHAR_SRC.parent_summon,
+  fields:[{k:'student',l:'اختيار الطالب',t:'student',full:1},{k:'name',l:'اسم الطالب',t:'text',full:1},
+    {k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'cls',l:'الفصل',t:'text'},
+    {k:'guardian',l:'ولي الأمر',t:'text'},{k:'topic',l:'موضوع الاستدعاء',t:'text',full:1},
+    {k:'day',l:'يوم الحضور',t:'date'},{k:'time',l:'وقت الحضور',t:'time',def:()=>'10:00'},
+    {k:'place',l:'مكان المقابلة',t:'text',def:()=>'مكتب شيخ المعهد'},
+    {k:'minutes',l:'ملخص المقابلة وما اتُّفق عليه',t:'textarea',full:1,h:80},
+    {k:'follow',l:'موعد المتابعة',t:'date'}],
+  build:v=>`<p style="font-size:12pt;line-height:2.05">السيد / <b>${esc(v.guardian||'................')}</b> ولي أمر الطالب/ة <b>${esc(v.name||'................')}</b>
+    بالصف <b>${esc(v.grade||'....')}</b> فصل <b>${esc(v.cls||'....')}</b>.</p>
+    <p style="font-size:12pt;line-height:2.05">نرجو التكرم بالحضور إلى المعهد يوم <b>${v.day?esc(dayName(v.day))+' الموافق '+fmtDate(v.day):'................'}</b>
+    الساعة <b>${esc(v.time||'....')}</b> في <b>${esc(v.place||'')}</b>، وذلك بشأن: <b>${esc(v.topic||'................')}</b>.</p>
+    <p style="font-size:11.5pt;margin:10px 0 2px"><b>محضر حضور ولي الأمر</b></p>
+    ${pForm([['اسم الحاضر',v.guardian],['صلة القرابة','ولي الأمر'],['ملخص المقابلة',v.minutes],['موعد المتابعة',v.follow?fmtDate(v.follow):'']])}`,
+  signs:['ولي الأمر','الأخصائي الاجتماعي','شيخ المعهد']});
+
+addPaper('news', {id:'nws_trip', name:'موافقة ولي الأمر على مشاركة في رحلة / نشاط', official:false,
+  hint:'إقرار ولي الأمر بموافقته على مشاركة الطالب ومسؤوليته الصحية.',
+  src:'مبني على نماذج موافقة ولي الأمر على الأنشطة والرحلات', srcUrl:'',
+  fields:[{k:'student',l:'اختيار الطالب',t:'student',full:1},{k:'name',l:'اسم الطالب',t:'text',full:1},
+    {k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'cls',l:'الفصل',t:'text'},
+    {k:'activity',l:'اسم الرحلة / النشاط',t:'text',full:1},{k:'place',l:'المكان',t:'text'},
+    {k:'date',l:'التاريخ',t:'date'},{k:'cost',l:'المساهمة المالية',t:'number'},
+    {k:'guardian',l:'ولي الأمر',t:'text'},{k:'phone',l:'هاتف ولي الأمر',t:'tel'},
+    {k:'health',l:'ملاحظات صحية',t:'textarea',full:1,h:50}],
+  build:v=>`<p style="font-size:12pt;line-height:2.1">أوافق أنا / <b>${esc(v.guardian||'................')}</b> على مشاركة ابني/ابنتي <b>${esc(v.name||'................')}</b>
+    بالصف <b>${esc(v.grade||'....')}</b> في <b>${esc(v.activity||'................')}</b> ${v.place?'المقام في '+esc(v.place):''} ${v.date?'بتاريخ '+fmtDate(v.date):''}.</p>
+    ${pForm([['المساهمة المالية',v.cost?fmtMoney(v.cost)+' جنيهًا':''],['هاتف ولي الأمر',v.phone],['ملاحظات صحية',v.health]])}
+    <p style="font-size:11.5pt">وأتحمل مسئولية إبلاغ المعهد بأي حالة صحية تمنع المشاركة، وأعلم أن المعهد يوفر الإشراف الكامل خلال النشاط.</p>`,
+  signs:['ولي الأمر','مسؤول النشاط','شيخ المعهد']});
+
+addPaper('news', {id:'nws_contest', name:'استمارة ترشيح / مشاركة في مسابقة', official:false,
+  hint:'ترشيح طالب لمسابقة داخلية أو خارجية.',
+  src:'مبني على استمارات المسابقات المتعارف عليها', srcUrl:'',
+  fields:[{k:'student',l:'اختيار الطالب',t:'student',full:1},{k:'name',l:'اسم الطالب',t:'text',full:1},
+    {k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'cls',l:'الفصل',t:'text'},
+    {k:'contest',l:'اسم المسابقة',t:'text',full:1},{k:'level',l:'المستوى',t:'select',opts:['معهد','إدارة','منطقة','جمهورية']},
+    {k:'field',l:'مجال المسابقة',t:'select',opts:['القرآن الكريم','الحديث','التفسير','الخطابة','الإلقاء','البحث العلمي','الرياضيات','اللغة العربية','اللغة الإنجليزية','الأنشطة الفنية','أخرى']},
+    {k:'supervisor',l:'المشرف على الطالب',t:'staff'},{k:'notes',l:'ملاحظات',t:'textarea',full:1,h:50}],
+  build:v=>pForm([['اسم الطالب',v.name],['الصف / الفصل',[v.grade,v.cls].filter(Boolean).join(' — ')],['المسابقة',v.contest],['المستوى',v.level],['مجال المسابقة',v.field],['المشرف',v.supervisor],['ملاحظات',v.notes]])
+    + pNote('يُرفق بالاستمارة ما يفيد تميز الطالب في مجال المسابقة.'),
+  signs:['المشرف','وكيل المعهد','شيخ المعهد']});
+
+addPaper('news', {id:'nws_participants', name:'كشف المشاركين في نشاط / رحلة', official:false,
+  hint:'كشف بأسماء المشاركين وتوقيعاتهم قبل النشاط.',
+  src:'مبني على كشوف المشاركة في الأنشطة', srcUrl:'',
+  fields:[{k:'activity',l:'النشاط / الرحلة',t:'text',full:1},{k:'date',l:'التاريخ',t:'date',def:()=>todayISO()},
+    {k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},{k:'cls',l:'الفصل',t:'select',opts:pClassPickerOpts}],
+  build:v=>pForm([['النشاط',v.activity],['التاريخ',fmtDate(v.date)],['الصف / الفصل',[v.grade,v.cls].filter(Boolean).join(' — ')]])
+    + pStudentTable(v.grade,v.cls,['ولي الأمر','التوقيع']),
+  landscape:true, signs:['مسؤول النشاط','وكيل المعهد']});
+
+/* ============ ٨) التواصل والمراسلات ============ */
+addPaper('comm', {id:'cm_register', name:'سجل الصادر والوارد', official:true,
+  hint:'سجل مرقم للخطابات الواردة والصادرة بالمعهد.',
+  src:'سجل الصادر والوارد المعتمد في الأعمال الإدارية للمعاهد', srcUrl:AZHAR_SRC.incoming,
+  fields:[{k:'type',l:'نوع السجل',t:'select',opts:['الوارد','الصادر']},{k:'from',l:'الفترة من',t:'date'},{k:'to',l:'إلى',t:'date'},
+    {k:'rows',l:'سطور مسجلة (رقم — التاريخ — الجهة — الموضوع) سطر لكل خطاب',t:'textarea',full:1,h:110}],
+  build:v=>{
+    const list=(v.rows||'').split('\n').map(x=>x.trim()).filter(Boolean).map(r=>r.split('—').map(x=>x.trim()));
+    const rows=(list.length?list:['','','','','','','',''].map(()=>[''])).map((r,i)=>[r[0]||String(i+1),r[1]||'',r[2]||'',r[3]||'',r[4]||'']);
+    return pForm([['نوع السجل',v.type],['الفترة',[v.from?fmtDate(v.from):'',v.to?fmtDate(v.to):''].filter(Boolean).join(' — ')]])
+      + pGrid(['رقم','التاريخ','الجهة','الموضوع','التوقيع'], rows, ['8%','14%','26%','38%','14%']);
+  }, landscape:true, signs:['مسؤول الوارد والصادر','وكيل المعهد']});
+
+addPaper('comm', {id:'cm_letter', name:'خطاب رسمي صادر من المعهد', official:false,
+  hint:'نموذج خطاب رسمي بترويسة المعهد ورقم وتاريخ وتوقيع.',
+  src:'مبني على المراسلات الرسمية المتعارف عليها في المعاهد', srcUrl:'',
+  fields:[{k:'no',l:'رقم الخطاب',t:'text'},{k:'date',l:'التاريخ',t:'date',def:()=>todayISO()},
+    {k:'to',l:'السيد / الجهة',t:'text',full:1},{k:'subject',l:'الموضوع',t:'text',full:1},
+    {k:'body',l:'نص الخطاب',t:'textarea',full:1,h:130},{k:'signer',l:'الموقّع',t:'text',def:()=>db.settings.sheikh||'شيخ المعهد'}],
+  build:v=>`<div style="font-size:10.5pt;margin-bottom:6px">رقم: ${esc(v.no||'........')} — تاريخ: ${fmtDate(v.date)}</div>
+    <p style="font-size:12pt;line-height:2.05">السيد / <b>${esc(v.to||'................')}</b> &nbsp; حفظه الله</p>
+    <p style="font-size:12pt;line-height:2.05">تحية طيبة وبعد،،،</p>
+    <p style="font-size:12pt;line-height:2.05"><b>الموضوع:</b> ${esc(v.subject||'................')}</p>
+    <div style="font-size:12pt;line-height:2.1;white-space:pre-wrap;min-height:150px">${esc(v.body||'')}</div>
+    <p style="font-size:11pt;margin-top:14px">وتفضلوا بقبول وافر الاحترام،،،</p>`,
+  signs:['شيخ المعهد']});
+
+addPaper('comm', {id:'cm_police', name:'إخطار قسم الشرطة بتأمين الامتحانات', official:true,
+  hint:'خطاب إخطار قسم الشرطة بموعد بدء الامتحانات لتأمين الكنترول.',
+  src:'تعليمات امتحانات النقل — إبلاغ قسم الشرطة بموعد بدء الامتحانات لتأمين مقر الكنترول', srcUrl:AZHAR_SRC.transport,
+  fields:[{k:'to',l:'السيد',t:'text',def:()=>'مدير قسم شرطة المراغة'},
+    {k:'from',l:'تبدأ الامتحانات في',t:'date'},{k:'to2',l:'وتنتهي في',t:'date'},
+    {k:'date',l:'تاريخ الخطاب',t:'date',def:()=>todayISO()},{k:'notes',l:'ملاحظات',t:'textarea',full:1,h:50}],
+  build:v=>`<p style="font-size:12pt;line-height:2.05">السيد / <b>${esc(v.to||'')}</b> &nbsp; حفظه الله</p>
+    <p style="font-size:12pt;line-height:2.05">تحية طيبة وبعد،،،</p>
+    <p style="font-size:12pt;line-height:2.05">بالإشارة إلى قرب بدء امتحانات الفصل الدراسي للعام الدراسي <b>${pYear()}</b>،
+      نحيط سيادتكم علمًا بأن الامتحانات تبدأ بالمعهد يوم <b>${v.from?esc(dayName(v.from))+' الموافق '+fmtDate(v.from):'................'}</b>
+      وتنتهي في <b>${v.to2?fmtDate(v.to2):'................'}</b>.</p>
+    <p style="font-size:12pt;line-height:2.05">ونرجو التكرم باتخاذ اللازم نحو تأمين مقر المعهد وحجرة الكنترول طوال فترة الامتحانات.</p>
+    ${v.notes?'<p style="font-size:11.5pt">'+esc(v.notes)+'</p>':''}
+    <p style="font-size:11pt">وتفضلوا بقبول وافر الاحترام — ${fmtDate(v.date)}</p>`,
+  signs:['شيخ المعهد']});
+
+addPaper('comm', {id:'cm_health', name:'خطاب الوحدة الصحية (زائرة صحية)', official:true,
+  hint:'خطاب طلب زائرة صحية خلال فترة الامتحانات.',
+  src:'تعليمات امتحانات النقل — مخاطبة الوحدة الصحية لتوفير زائرة صحية طوال الامتحانات', srcUrl:AZHAR_SRC.transport,
+  fields:[{k:'to',l:'السيد',t:'text',def:()=>'مدير الوحدة الصحية بالمراغة'},
+    {k:'from',l:'من تاريخ',t:'date'},{k:'to2',l:'إلى تاريخ',t:'date'},
+    {k:'date',l:'تاريخ الخطاب',t:'date',def:()=>todayISO()}],
+  build:v=>`<p style="font-size:12pt;line-height:2.05">السيد / <b>${esc(v.to||'')}</b> &nbsp; حفظه الله</p>
+    <p style="font-size:12pt;line-height:2.05">تحية طيبة وبعد،،،</p>
+    <p style="font-size:12pt;line-height:2.05">بالإشارة إلى امتحانات الفصل الدراسي للعام <b>${pYear()}</b>، والمقرر لها من
+      <b>${v.from?fmtDate(v.from):'................'}</b> إلى <b>${v.to2?fmtDate(v.to2):'................'}</b>،
+      نرجو التكرم بتوفير زائرة صحية بالمعهد خلال فترة الامتحانات حفاظًا على سلامة الطلاب.</p>
+    <p style="font-size:11pt">وتفضلوا بقبول وافر الاحترام — ${fmtDate(v.date)}</p>`,
+  signs:['شيخ المعهد']});
+
+addPaper('comm', {id:'cm_complaint', name:'شكوى / مقترح ونموذج الرد', official:false,
+  hint:'تسجيل شكوى أو مقترح ونتيجة دراسته والرد عليه.',
+  src:'مبني على نماذج الشكاوى والمقترحات المتعارف عليها', srcUrl:'',
+  fields:[{k:'name',l:'مقدم الشكوى',t:'text'},{k:'phone',l:'الهاتف',t:'tel'},
+    {k:'type',l:'النوع',t:'select',opts:['شكوى','مقترح','استفسار']},
+    {k:'about',l:'الموضوع',t:'text',full:1},{k:'body',l:'تفاصيل الشكوى',t:'textarea',full:1,h:80},
+    {k:'date',l:'التاريخ',t:'date',def:()=>todayISO()},
+    {k:'result',l:'نتيجة الدراسة والرد',t:'textarea',full:1,h:60}],
+  build:v=>pForm([['مقدم الشكوى',v.name],['الهاتف',v.phone],['النوع',v.type],['التاريخ',fmtDate(v.date)],['الموضوع',v.about]])
+    + `<p style="font-size:11.5pt;margin:8px 0 2px"><b>تفاصيل الشكوى / المقترح:</b></p>${pBox(esc(v.body||''))}`
+    + `<p style="font-size:11.5pt;margin:8px 0 2px"><b>نتيجة الدراسة والرد:</b></p>${pBox(esc(v.result||''))}`,
+  signs:['مقدم الشكوى','مسؤول خدمة المستفيدين','شيخ المعهد']});
+
+addPaper('comm', {id:'cm_minutes', name:'محضر اجتماع (مجلس المعهد / الآباء)', official:false,
+  hint:'محضر اجتماع بالحضور والموضوعات والقرارات.',
+  src:'مبني على محاضر الاجتماعات المتعارف عليها', srcUrl:'',
+  fields:[{k:'title',l:'اسم الاجتماع',t:'text',def:()=>'مجلس المعهد'},
+    {k:'date',l:'التاريخ',t:'date',def:()=>todayISO()},{k:'time',l:'الوقت',t:'time',def:()=>'11:00'},
+    {k:'place',l:'المكان',t:'text',def:()=>'قاعة الاجتماعات'},
+    {k:'attend',l:'الحاضرون (سطر لكل اسم)',t:'textarea',full:1,h:80},
+    {k:'topics',l:'الموضوعات (سطر لكل موضوع)',t:'textarea',full:1,h:70},
+    {k:'decisions',l:'القرارات والتوصيات',t:'textarea',full:1,h:80}],
+  build:v=>{
+    const att=(v.attend||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    const top=(v.topics||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    const dec=(v.decisions||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    return pForm([['الاجتماع',v.title],['التاريخ',fmtDate(v.date)],['الوقت',v.time],['المكان',v.place]])
+      + `<p style="font-size:11.5pt;margin:8px 0 2px"><b>الحاضرون:</b></p>`
+      + pGrid(['م','الاسم','الصفة','التوقيع'], (att.length?att:['','','','']).map((n,i)=>[String(i+1),n,'','']), ['6%','40%','30%','24%'])
+      + `<p style="font-size:11.5pt;margin:8px 0 2px"><b>الموضوعات:</b></p>`
+      + `<ol style="font-size:11pt;line-height:1.9">${(top.length?top:['','']).map(t=>`<li>${esc(t)||'&nbsp;'}</li>`).join('')}</ol>`
+      + `<p style="font-size:11.5pt;margin:8px 0 2px"><b>القرارات والتوصيات:</b></p>`
+      + `<ol style="font-size:11pt;line-height:1.9">${(dec.length?dec:['','']).map(t=>`<li>${esc(t)||'&nbsp;'}</li>`).join('')}</ol>`;
+  }, signs:['مقرر الاجتماع','شيخ المعهد']});
+
+/* ============ ٩) المكتبة والموارد الرقمية ============ */
+addPaper('library', {id:'lib_loan', name:'سجل إعارة الكتب', official:true,
+  hint:'سجل إعارة لكل مستعير: الكتاب وتاريخ الإعارة وموعد الإعادة وحالة الكتاب.',
+  src:'سجل إعارة الكتب والمواد التعليمية (الدليل الإجرائي لمدارس التعليم العام — عملية مركز مصادر التعلم)', srcUrl:AZHAR_SRC.loan,
+  fields:[{k:'term',l:'الفصل الدراسي',t:'select',opts:['الأول','الثاني']},
+    {k:'rows',l:'الإعارات (اسم المستعير — الكتاب — تاريخ الإعارة — موعد الإعادة) سطر لكل إعارة',t:'textarea',full:1,h:110}],
+  build:v=>{
+    const list=(v.rows||'').split('\n').map(x=>x.trim()).filter(Boolean).map(r=>r.split('—').map(x=>x.trim()));
+    const rows=(list.length?list:['','','','','','','',''].map(()=>[''])).map((r,i)=>[String(i+1),r[0]||'',r[1]||'',r[2]?fmtDate(r[2]):'',r[3]?fmtDate(r[3]):'',r[4]||'']);
+    return pForm([['الفصل الدراسي',v.term],['أمين المكتبة',db.settings.librarian||'']])
+      + pGrid(['م','المستعير','الكتاب','تاريخ الإعارة','موعد الإعادة','حالة الكتاب عند الاستلام'], rows, ['6%','24%','26%','14%','14%','16%']);
+  }, landscape:true, signs:['أمين المكتبة','وكيل المعهد']});
+
+addPaper('library', {id:'lib_card', name:'بطاقة كتاب', official:false,
+  hint:'بطاقة لكل كتاب: البيانات والتصنيف وحالة النسخ.',
+  src:'مبني على بطاقات الفهرسة المتعارف عليها في المكتبات المدرسية', srcUrl:'',
+  fields:[{k:'title',l:'عنوان الكتاب',t:'text',full:1},{k:'author',l:'المؤلف',t:'text'},
+    {k:'publisher',l:'الناشر',t:'text'},{k:'year',l:'سنة النشر',t:'text'},
+    {k:'code',l:'رقم التصنيف / الرف',t:'text'},{k:'copies',l:'عدد النسخ',t:'number',def:1},
+    {k:'subject',l:'المجال',t:'text'},{k:'notes',l:'ملاحظات',t:'textarea',full:1,h:50}],
+  build:v=>`<div style="border:2px solid #333;padding:10px">
+    ${pForm([['العنوان',v.title],['المؤلف',v.author],['الناشر',v.publisher],['سنة النشر',v.year],['رقم التصنيف / الرف',v.code],['عدد النسخ',v.copies],['المجال',v.subject],['ملاحظات',v.notes]])}
+  </div>`, signs:false});
+
+addPaper('library', {id:'lib_stock', name:'كشف جرد الكتب (المفقود والتالف)', official:false,
+  hint:'جرد دوري للمكتبة: العدد الأصلي والمفقود والتالف.',
+  src:'مبني على كشوف الجرد المتعارف عليها', srcUrl:'',
+  fields:[{k:'date',l:'تاريخ الجرد',t:'date',def:()=>todayISO()},{k:'by',l:'اللجنة / المسؤول',t:'text'},
+    {k:'rows',l:'البنود (اسم الكتاب — العدد الأصلي — المفقود — التالف) سطر لكل كتاب',t:'textarea',full:1,h:100}],
+  build:v=>{
+    const list=(v.rows||'').split('\n').map(x=>x.trim()).filter(Boolean).map(r=>r.split('—').map(x=>x.trim()));
+    const rows=(list.length?list:['','','','','',''].map(()=>[''])).map((r,i)=>[String(i+1),r[0]||'',r[1]||'',r[2]||'',r[3]||'',r[4]||'']);
+    return pForm([['تاريخ الجرد',fmtDate(v.date)],['اللجنة / المسؤول',v.by]])
+      + pGrid(['م','الكتاب','العدد الأصلي','المفقود','التالف','ملاحظات'], rows, ['6%','34%','15%','13%','13%','19%']);
+  }, landscape:true, signs:['أمين المكتبة','وكيل المعهد','شيخ المعهد']});
+
+addPaper('library', {id:'lib_request', name:'استمارة طلب / بحث في المكتبة', official:false,
+  hint:'طلب طالب أو معلم لكتاب أو بحث في موضوع.',
+  src:'مبني على استمارات طلبات المكتبة', srcUrl:'',
+  fields:[{k:'name',l:'اسم الطالب / المعلم',t:'text'},{k:'grade',l:'الصف',t:'select',opts:()=>gradesList()},
+    {k:'topic',l:'الموضوع / الكتاب المطلوب',t:'text',full:1},{k:'reason',l:'الغرض',t:'text',full:1},
+    {k:'date',l:'التاريخ',t:'date',def:()=>todayISO()},{k:'answer',l:'رد أمين المكتبة',t:'textarea',full:1,h:50}],
+  build:v=>pForm([['الاسم',v.name],['الصف',v.grade],['التاريخ',fmtDate(v.date)],['الموضوع المطلوب',v.topic],['الغرض',v.reason],['رد أمين المكتبة',v.answer]]),
+  signs:['مقدم الطلب','أمين المكتبة']});
+
+/* ============ ١٠) إدارة النظام والتقارير ============ */
+addPaper('sys', {id:'sys_census', name:'كشف إحصائي بأعداد الطلاب لكل صف', official:true,
+  hint:'الإحصاء الرسمي: عدد الطلاب لكل صف بنوعياتهم وحالتهم — يُسحب من بيانات التطبيق.',
+  src:'تعليمات امتحانات النقل — إخطار إدارة الامتحانات بإحصاء فعلي لأعداد الطلاب لكل صف ونوعياتهم وحالتهم', srcUrl:AZHAR_SRC.transport,
+  fields:[{k:'date',l:'تاريخ الإحصاء',t:'date',def:()=>todayISO()},{k:'to',l:'الجهة',t:'text',def:()=>'إدارة امتحانات منطقة سوهاج الأزهرية'}],
+  build:v=>{
+    const grades=gradeList();
+    const rows=grades.map((g,i)=>{
+      const list=db.students.filter(s=>s.grade===g&&s.status!=='محول');
+      const f=list.filter(s=>s.gender==='أنثى').length, m=list.length-f;
+      const ok= list.filter(s=>s.vision==='مبصر'||!s.vision).length;
+      const nw= list.filter(s=>s.newOrRepeat==='مستجد').length;
+      return [String(i+1),g,String(list.length),String(m),String(f),String(ok),String(list.length-ok),String(nw),String(list.length-nw)];
+    });
+    const tot=db.students.filter(s=>s.status!=='محول').length;
+    return pForm([['المعهد',pInst()],['الجهة',v.to],['تاريخ الإحصاء',fmtDate(v.date)],['العام الدراسي',pYear()]])
+      + pGrid(['م','الصف','الإجمالي','ذكور','إناث','مبصر','كفيف','مستجد','معيد'], rows, ['5%','23%','12%','9%','9%','9%','9%','12%','12%'])
+      + pForm([['إجمالي طلاب المعهد',String(tot)],['المذهب الفقهي',(db.settings.madhab||'')],['ملاحظات','']]);
+  }, landscape:true, signs:['مسؤول شئون الطلاب','شيخ المعهد']});
+
+addPaper('sys', {id:'sys_staff_census', name:'كشف العاملين بالمعهد (إحصاء)', official:true,
+  hint:'إحصاء العاملين بالوظائف والتخصصات ونصاب الحصص.',
+  src:'تعليمات امتحانات النقل — حصر أعداد المعلمين والإداريين والعمال وتوزيعهم', srcUrl:AZHAR_SRC.guide,
+  fields:[{k:'date',l:'التاريخ',t:'date',def:()=>todayISO()}],
+  build:v=>{
+    const list=(db.staff||[]).slice().sort(sortByName);
+    const rows=(list.length?list:['','','','',''].map(()=>null)).map((s,i)=>[String(i+1), s?(s.name||''):'', s?(s.job||''):'', s?(s.subject||''):'', s?(s.phone||''):'', s?(s.load||''):'']);
+    return pForm([['المعهد',pInst()],['تاريخ الإحصاء',fmtDate(v.date)],['عدد العاملين',String(list.length||'')]])
+      + pGrid(['م','الاسم','الوظيفة','التخصص','الهاتف','نصاب الحصص'], rows, ['6%','28%','16%','20%','16%','14%']);
+  }, landscape:true, signs:['مسؤول شؤون العاملين','شيخ المعهد']});
+
+addPaper('sys', {id:'sys_custody', name:'سجل العهدة والأثاث (جرد)', official:true,
+  hint:'سجل العهد والأثاث والأجهزة: العدد وحالته والمسؤول عنه.',
+  src:'سجل العهدة المدرسية والأصول — نموذج جرد متعارف عليه', srcUrl:AZHAR_SRC.custody,
+  fields:[{k:'date',l:'تاريخ الجرد',t:'date',def:()=>todayISO()},{k:'keeper',l:'مسؤول العهدة',t:'staff'},
+    {k:'rows',l:'البنود (الصنف — العدد — الحالة — مكانه) سطر لكل بند',t:'textarea',full:1,h:110}],
+  build:v=>{
+    const list=(v.rows||'').split('\n').map(x=>x.trim()).filter(Boolean).map(r=>r.split('—').map(x=>x.trim()));
+    const rows=(list.length?list:['','','','','','','',''].map(()=>[''])).map((r,i)=>[String(i+1),r[0]||'',r[1]||'',r[2]||'',r[3]||'',r[4]||'']);
+    return pForm([['المعهد',pInst()],['تاريخ الجرد',fmtDate(v.date)],['مسؤول العهدة',v.keeper]])
+      + pGrid(['م','الصنف','العدد','الحالة','مكانه','ملاحظات'], rows, ['6%','32%','12%','18%','18%','14%']);
+  }, landscape:true, signs:['مسؤول العهدة','وكيل المعهد','شيخ المعهد']});
+
+addPaper('sys', {id:'sys_instcard', name:'بطاقة بيانات المعهد الرسمية', official:false,
+  hint:'ورقة واحدة بكل بيانات المعهد التي تظهر في رأس كل مطبوع.',
+  src:'مبني على بيانات المعهد المعتمدة في الأعمال الإدارية', srcUrl:'',
+  fields:[{k:'sheikh',l:'شيخ المعهد',t:'text',def:()=>db.settings.sheikh||''},{k:'controlHead',l:'رئيس الكنترول',t:'text',def:()=>db.settings.controlHead||''},
+    {k:'phone',l:'هاتف المعهد',t:'tel',def:()=>db.settings.phone||''},{k:'address',l:'العنوان',t:'text',def:()=>db.settings.address||''},
+    {k:'code',l:'كود المعهد',t:'text'},{k:'idaraCode',l:'كود الإدارة',t:'text'},{k:'regionCode',l:'كود المنطقة',t:'text'},
+    {k:'stage',l:'المرحلة',t:'text',def:()=>db.settings.stage||''}],
+  build:v=>pForm([['اسم المعهد',pInst()],['المنطقة الأزهرية',db.settings.region],['الإدارة التعليمية',db.settings.idara],
+      ['المرحلة',v.stage],['شيخ المعهد',v.sheikh],['رئيس الكنترول',v.controlHead],['الهاتف',v.phone],['العنوان',v.address],
+      ['كود المعهد',v.code],['كود الإدارة',v.idaraCode],['كود المنطقة',v.regionCode],['العام الدراسي',pYear()],
+      ['عدد الطلاب',String(db.students.length)],['عدد العاملين',String((db.staff||[]).length)],['عدد الفصول',String((db.classes||[]).length)]])
+    + pNote('البيانات دي هي نفسها اللي بتطلع في ديباجة كل ورقة مطبوعة من التطبيق.'),
+  signs:['شيخ المعهد']});
+
+addPaper('sys', {id:'sys_monthly', name:'تقرير شهري عن أعمال المعهد', official:false,
+  hint:'تقرير شهري: الحضور والغياب والأنشطة والملاحظات — بأرقام من التطبيق.',
+  src:'مبني على التقارير الشهرية المتعارف عليها', srcUrl:'',
+  fields:[{k:'month',l:'الشهر',t:'select',opts:['سبتمبر','أكتوبر','نوفمبر','ديسمبر','يناير','فبراير','مارس','أبريل','مايو']},
+    {k:'activities',l:'أهم الأنشطة',t:'textarea',full:1,h:70},
+    {k:'problems',l:'المعوقات',t:'textarea',full:1,h:60},
+    {k:'next',l:'خطة الشهر القادم',t:'textarea',full:1,h:60}],
+  build:v=>{
+    const att=db.attendance||{}; const days=Object.keys(att).length;
+    return pForm([['الشهر',v.month],['المعهد',pInst()],['العام الدراسي',pYear()],
+      ['عدد الطلاب',String(db.students.length)],['عدد العاملين',String((db.staff||[]).length)],['أيام رُصد فيها الحضور',String(days)]])
+      + `<p style="font-size:11.5pt;margin:8px 0 2px"><b>أهم الأنشطة:</b></p>${pBox(esc(v.activities||''))}`
+      + `<p style="font-size:11.5pt;margin:8px 0 2px"><b>المعوقات:</b></p>${pBox(esc(v.problems||''))}`
+      + `<p style="font-size:11.5pt;margin:8px 0 2px"><b>خطة الشهر القادم:</b></p>${pBox(esc(v.next||''))}`;
+  }, signs:['وكيل المعهد','شيخ المعهد']});
+
 
 /* ---------- تشغيل ---------- */
 if(!storageOK) toast('تنبيه: حفظ البيانات في المتصفح غير متاح.');

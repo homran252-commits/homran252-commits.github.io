@@ -1,5 +1,5 @@
 /* معهد فتيات الشيخ شبل الاعدادي الثانوي — عامل الخدمة (يفتح فورًا، ويحدّث في الخلفية) */
-const CACHE = 'azhar-institute-v5';
+const CACHE = 'azhar-institute-v6';
 const SHELL = './index.html';
 const ASSETS = ['./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 
