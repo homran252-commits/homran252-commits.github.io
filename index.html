@@ -139,10 +139,30 @@ table.data td.wrap{white-space:normal; min-width:180px}
 /* print */
 #printRoot{display:none}
 @media print{
-  @page{size:A4;margin:11mm}
-  html,body{background:#fff}
-  body > .app{display:none !important}
-  #printRoot{display:block !important}
+  @page{size:A4 portrait;margin:10mm}
+  html,body{width:auto !important;max-width:none !important;margin:0 !important;padding:0 !important;background:#fff !important}
+  body > *:not(#printRoot){display:none !important}
+  #printRoot{display:block !important;width:100% !important;max-width:100% !important;margin:0 !important;padding:0 !important}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+  .print-sheet{width:100% !important;max-width:none !important;min-height:0 !important;margin:0 !important;padding:0 !important;
+    box-shadow:none !important;border:0 !important;direction:rtl;font-size:11pt;line-height:1.55}
+  .print-sheet .p-head{break-inside:avoid;page-break-inside:avoid}
+  .print-sheet .p-head-mid{text-align:right}
+  .print-sheet .p-year{white-space:nowrap}
+  .print-sheet h1.p-title{font-size:15pt;margin:6pt 0 2pt;break-after:avoid;page-break-after:avoid}
+  .print-sheet .p-sub,.print-sheet .p-meta{break-after:avoid;page-break-after:avoid}
+  .print-sheet table{width:100% !important;max-width:100% !important;min-width:0 !important;table-layout:auto;font-size:10pt}
+  .print-sheet table th,.print-sheet table td{white-space:normal !important;word-break:normal;overflow-wrap:break-word;padding:4pt 5pt;vertical-align:middle}
+  .print-sheet thead{display:table-header-group}
+  .print-sheet tfoot{display:table-footer-group}
+  .print-sheet tr,.print-sheet td,.print-sheet th{break-inside:avoid;page-break-inside:avoid}
+  .print-sheet .box,.print-sheet .p-foot,.print-sheet .sign{break-inside:avoid;page-break-inside:avoid}
+  .print-sheet .p-foot{margin-top:10pt}
+  .print-sheet .sign{margin-top:18pt}
+  .print-sheet .btn,.print-sheet .tabs,.print-sheet .toolbar,.print-sheet .no-print{display:none !important}
+  .table-wrap{overflow:visible !important;border:0 !important;border-radius:0 !important}
+  table.data{min-width:0 !important;font-size:10pt}
+  table.data th{position:static !important}
 }
 .print-sheet{font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif; color:#000; font-size:12pt}
 .print-sheet .p-head{display:flex;align-items:flex-start;gap:10px;border-bottom:2px solid #0e5136;padding-bottom:6px;margin-bottom:8px}
@@ -1246,7 +1266,7 @@ function delRec(key,id){
 function setPageSize(landscape){
   let st=$('#pageSizeStyle');
   if(!st){ st=document.createElement('style'); st.id='pageSizeStyle'; document.head.appendChild(st); }
-  st.textContent = `@media print{@page{size:A4 ${landscape?'landscape':'portrait'};margin:11mm}}`;
+  st.textContent = `@media print{@page{size:A4 ${landscape?'landscape':'portrait'};margin:10mm}}`;
 }
 /* ====== الديباجة: مكان واحد بس — عدّل السطور الأربعة من هنا ====== */
 const DEBAGA = ['الأزهر الشريف','منطقة سوهاج الأزهرية','إدارة المراغة الأزهرية','معهد فتيات الشيخ شبل الاعدادي الثانوي'];
@@ -1342,6 +1362,19 @@ function printList(key){
   printTable({title:(cfg.print?cfg.print.title:cfg.title), meta, headers, rows:data, landscape:cfg.cols.length>6, emptyMsg:'لا توجد سجلات مطابقة'});
 }
 function printCurrent(){ if(state.printFn) state.printFn(); else toast('لا يوجد كشف في هذه الصفحة. افتح قسمًا فيه جدول أو كشف أولًا.'); }
+/* لو اتعملت الطباعة من قائمة المتصفح نفسه (Ctrl+P أو مشاركة ← طباعة) والشاشة فيها كشف،
+   نجهّز نفس الكشف قبل فتح نافذة الطباعة بدل ما تطلع ورقة فاضية. */
+window.addEventListener('beforeprint', function(){
+  try{
+    const pr=document.getElementById('printRoot');
+    if(pr && !pr.innerHTML.trim() && typeof state!=='undefined' && state.printFn){
+      const realPrint=window.print;
+      window.print=function(){};
+      try{ state.printFn(); }catch(e){}
+      window.print=realPrint;
+    }
+  }catch(e){}
+});
 
 /* ============================================================
    الحضور والغياب
